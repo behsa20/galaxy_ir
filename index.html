@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GALAXY | پنل مدیریت گیم‌نت PS5 و یخچال</title>
+<meta name="description" content="GALAXY — پنل مدیریت گیم‌نت: کنسول‌های PS5، یخچال، موجودی و گزارش فروش روزانه" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  * { box-sizing: border-box; font-family: "Vazirmatn", system-ui, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh;
+    color: #e2e8f0;
+    background: #070b14;
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  /* ---------- پس‌زمینه کهکشانی ---------- */
+  .bg-cosmic {
+    position: fixed; inset: 0; z-index: -3;
+    background:
+      radial-gradient(1000px 600px at 50% 8%, rgba(124, 58, 237, 0.24), rgba(7, 11, 20, 0.94) 72%),
+      radial-gradient(700px 500px at 15% 85%, rgba(34, 211, 238, 0.14), transparent 70%),
+      radial-gradient(600px 400px at 85% 65%, rgba(244, 114, 182, 0.10), transparent 70%),
+      linear-gradient(180deg, #070b14 0%, #090e1c 55%, #060911 100%);
+  }
+  .stars-layer { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+  .star { position: absolute; border-radius: 50%; background: #fff; animation: twinkle 3s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: .12; transform: scale(.75); } 50% { opacity: 1; transform: scale(1.3); } }
+  .orb { position: fixed; border-radius: 50%; filter: blur(95px); z-index: -2; animation: drift 16s ease-in-out infinite; pointer-events: none; }
+  .orb1 { width: 520px; height: 520px; top: -180px; right: -140px; background: rgba(124,58,237,.38); }
+  .orb2 { width: 460px; height: 460px; bottom: -200px; left: -140px; background: rgba(34,211,238,.22); animation-delay: -7s; }
+  @keyframes drift {
+    0% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(50px,-36px) scale(1.14); }
+    66% { transform: translate(-36px,30px) scale(.93); }
+    100% { transform: translate(0,0) scale(1); }
+  }
+  .floater { position: fixed; z-index: -1; animation: floaty 5.5s ease-in-out infinite; pointer-events: none; opacity: 0.75; }
+  @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-18px) rotate(6deg); } }
+
+  /* ---------- انیمیشن‌ها و افکت‌ها ---------- */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes popIn { 0% { opacity: 0; transform: scale(.86) translateY(14px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes gradShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  @keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.75); } }
+  @keyframes shine { from { transform: translateX(240%) skewX(-18deg); } to { transform: translateX(-240%) skewX(-18deg); } }
+
+  .galaxy-title {
+    font-size: clamp(3.4rem, 13vw, 8.2rem);
+    font-weight: 900; line-height: 1.02; letter-spacing: .16em;
+    background: linear-gradient(90deg, #a78bfa, #22d3ee, #f472b6, #fbbf24, #a78bfa);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: gradShift 7s ease infinite, popIn .7s cubic-bezier(.2,.9,.3,1.3) both .1s;
+    filter: drop-shadow(0 0 40px rgba(139,92,246,.55));
+  }
+  .btn-shine { position: relative; overflow: hidden; }
+  .btn-shine::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent);
+    animation: shine 2.8s ease-in-out infinite;
+  }
+  .glass-card {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .dot-pulse { animation: pulseDot 1.4s infinite; }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #070b14; }
+  ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.4); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(139, 92, 246, 0.7); }
+
+  @media print {
+    body { background: #fff !important; color: #111 !important; }
+    .no-print, .bg-cosmic, .stars-layer, .orb, .floater, #sidebar, #mobile-header, #toast-container { display: none !important; }
+    #panel-view { display: block !important; }
+    #panel-main { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+    .print-card { background: #fff !important; color: #111 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    .print-text-dark { color: #111 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-cosmic"></div>
+<div class="stars-layer" id="stars"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<div id="toast-container" class="fixed bottom-5 left-5 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+<!-- ==================== نمای ۱: صفحه معرفی ==================== -->
+<div id="landing-view" class="relative min-h-screen">
+  <span class="floater" style="top: 16%; right: 7%; font-size: 2.8rem; animation-delay: -.8s;">🎮</span>
+  <span class="floater" style="top: 30%; left: 6%; font-size: 2.2rem; animation-delay: -2.2s;">🧊</span>
+  <span class="floater" style="bottom: 18%; right: 12%; font-size: 2.2rem; animation-delay: -1.4s;">🚀</span>
+  <span class="floater" style="bottom: 28%; left: 10%; font-size: 1.9rem; animation-delay: -3.1s;">⭐</span>
+
+  <nav class="sticky top-0 z-40 flex items-center justify-between gap-4 px-4 sm:px-10 py-3.5 bg-[#070b14]/75 backdrop-blur-xl border-b border-white/10" style="animation: fadeDown .6s ease both;">
+    <div class="font-black text-lg tracking-[0.18em] bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent" dir="ltr">GALAXY</div>
+    <div class="hidden sm:flex items-center gap-6 md:gap-8 text-sm font-bold text-slate-300">
+      <a href="#home" class="hover:text-[#a78bfa] transition">خانه</a>
+      <a href="#features" class="hover:text-[#a78bfa] transition">امکانات</a>
+      <a href="#stats" class="hover:text-[#a78bfa] transition">آمار</a>
+      <a href="#accounts" class="hover:text-[#a78bfa] transition">حساب‌ها</a>
+    </div>
+    <button onclick="openAuthOrPanel('dashboard')" class="px-5 py-2.5 rounded-full font-extrabold text-sm text-white bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] shadow-[0_10px_26px_rgba(124,58,237,0.45)] hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 transition cursor-pointer">
+      🚀 ورود به پنل
+    </button>
+  </nav>
+
+  <header id="home" class="max-w-5xl mx-auto px-5 pt-12 sm:pt-20 pb-16 text-center">
+    <span class="inline-flex items-center gap-2 border border-[#a78bfa]/40 bg-[#7c3aed]/15 text-[#ddd6fe] rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold" style="animation: popIn .6s cubic-bezier(.2,.9,.3,1.3) both;">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 dot-pulse"></span>
+      گیم‌نت آماده به کار است
+    </span>
+
+    <h1 class="galaxy-title mt-5" dir="ltr">GALAXY</h1>
+
+    <p class="mt-4 text-base sm:text-xl font-bold text-slate-200" style="animation: fadeUp .6s ease both .25s;">
+      پنل مدیریت گیم‌نت · کنسول‌های PS5 و یخچال
+    </p>
+    <p class="mt-3 mx-auto max-w-2xl text-slate-400 text-sm sm:text-base leading-8" style="animation: fadeUp .6s ease both .35s;">
+      مدیریت کامل گیم‌نت در یک پنل: ۸ کنسول PS5 با تایمر و محاسبه خودکار مبلغ بازی،
+      فروش یخچال با کم شدن خودکار موجودی، و گزارش کامل درآمد روزانه با امکان ویرایش و حذف تراکنش‌ها.
+    </p>
+
+    <div class="mt-7 mx-auto flex items-center gap-3 max-w-xs" style="animation: fadeUp .6s ease both .45s;">
+      <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#a78bfa]/70"></span>
+      <span class="text-lg">🎮</span>
+      <span class="h-px flex-1 bg-gradient-to-r from-[#22d3ee]/70 to-transparent"></span>
+    </div>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3" style="animation: fadeUp .6s ease both .5s;">
+      <button onclick="openAuthOrPanel('dashboard')" class="btn-shine inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-extrabold text-base text-white bg-gradient-to-r from-[#7c3aed] via-[#4f46e5] to-[#0891b2] shadow-[0_14px_36px_rgba(124,58,237,0.45)] hover:-translate-y-1 hover:scale-[1.03] transition cursor-pointer">
+        🚀 ورود به پنل
+      </button>
+      <button onclick="openAuthOrPanel('ps5')" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-extrabold text-base text-slate-100 border border-white/20 bg-white/5 backdrop-blur-md hover:bg-white/15 hover:-translate-y-1 transition cursor-pointer">
+        🎮 بخش PS5
+      </button>
+      <button onclick="openAuthOrPanel('fridge')" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-extrabold text-base text-slate-100 border border-white/20 bg-white/5 backdrop-blur-md hover:bg-white/15 hover:-translate-y-1 transition cursor-pointer">
+        🧊 بخش یخچال
+      </button>
+    </div>
+  </header>
+
+  <section id="features" class="max-w-5xl mx-auto px-5 pt-8">
+    <div class="text-center">
+      <h2 class="text-2xl sm:text-3xl font-black">
+        امکانات <span class="bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent">پنل GALAXY</span>
+      </h2>
+      <p class="mt-2 text-slate-400 text-sm sm:text-base">هر آنچه برای مدیریت یک گیم‌نت حرفه‌ای نیاز دارید</p>
+    </div>
+
+    <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5 text-right">
+      <div class="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] hover:-translate-y-2 hover:border-[#a78bfa]/60 transition duration-300 p-6">
+        <span class="text-3xl">🎮</span>
+        <h3 class="mt-2 text-lg font-extrabold text-white">بخش PS5 — ۸ کنسول</h3>
+        <p class="mt-2 text-slate-400 text-sm leading-7">شروع و پایان بازی با تایمر زنده، محاسبه خودکار مبلغ و ثبت دستی دقیقه.</p>
+      </div>
+      <div class="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] hover:-translate-y-2 hover:border-[#22d3ee]/60 transition duration-300 p-6">
+        <span class="text-3xl">🧊</span>
+        <h3 class="mt-2 text-lg font-extrabold text-white">بخش یخچال</h3>
+        <p class="mt-2 text-slate-400 text-sm leading-7">انتخاب محصول آماده، محاسبه خودکار مبلغ و کسر خودکار از موجودی.</p>
+      </div>
+      <div class="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] hover:-translate-y-2 hover:border-[#f472b6]/60 transition duration-300 p-6">
+        <span class="text-3xl">🧾</span>
+        <h3 class="mt-2 text-lg font-extrabold text-white">گزارش کامل + ویرایش و حذف</h3>
+        <p class="mt-2 text-slate-400 text-sm leading-7">ویرایش و حذف تراکنش‌های ثبت‌شده، بازگردانی موجودی یخچال، CSV و چاپ.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stats" class="max-w-5xl mx-auto px-5 pt-16 text-center">
+    <h2 class="text-2xl sm:text-3xl font-black">
+      پنل در یک <span class="bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent">نگاه</span>
+    </h2>
+    <div class="mt-7 grid grid-cols-2 md:grid-cols-4 gap-3.5">
+      <div class="border border-white/10 bg-white/[0.04] rounded-2xl py-5 px-3">
+        <div class="text-3xl font-black bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent" dir="ltr">8</div>
+        <div class="mt-1.5 text-slate-400 text-xs sm:text-sm">کنسول PS5</div>
+      </div>
+      <div class="border border-white/10 bg-white/[0.04] rounded-2xl py-5 px-3">
+        <div class="text-3xl font-black bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent">۲</div>
+        <div class="mt-1.5 text-slate-400 text-xs sm:text-sm">بخش مدیریت</div>
+      </div>
+      <div class="border border-white/10 bg-white/[0.04] rounded-2xl py-5 px-3">
+        <div class="text-3xl font-black bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent">۲۴/۷</div>
+        <div class="mt-1.5 text-slate-400 text-xs sm:text-sm">گزارش لحظه‌ای</div>
+      </div>
+      <div class="border border-white/10 bg-white/[0.04] rounded-2xl py-5 px-3">
+        <div class="text-3xl font-black bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent">∞</div>
+        <div class="mt-1.5 text-slate-400 text-xs sm:text-sm">محصول قابل تعریف</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="accounts" class="max-w-5xl mx-auto px-5 pt-16">
+    <div class="text-center">
+      <h2 class="text-2xl sm:text-3xl font-black">
+        حساب‌های <span class="bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent">ورود</span>
+      </h2>
+    </div>
+    <div class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-4 text-right">
+      <div class="rounded-2xl p-6 border border-[#a78bfa]/40 bg-black/35 backdrop-blur-md">
+        <b class="block text-base text-[#c4b5fd] mb-2">👑 حساب مدیر (دسترسی کامل)</b>
+        <div class="text-sm text-slate-200">
+          نام کاربری: <code dir="ltr" class="font-mono bg-white/10 px-2 py-0.5 rounded-md text-white">admin</code>
+          — رمز عبور: <code dir="ltr" class="font-mono bg-white/10 px-2 py-0.5 rounded-md text-white">Admin1254</code>
+        </div>
+      </div>
+      <div class="rounded-2xl p-6 border border-[#22d3ee]/40 bg-black/35 backdrop-blur-md">
+        <b class="block text-base text-[#67e8f9] mb-2">🎧 حساب اپراتور (PS5 و یخچال)</b>
+        <div class="text-sm text-slate-200">
+          نام کاربری: <code dir="ltr" class="font-mono bg-white/10 px-2 py-0.5 rounded-md text-white">operator</code>
+          — رمز عبور: <code dir="ltr" class="font-mono bg-white/10 px-2 py-0.5 rounded-md text-white">operator123</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mt-16 py-8 px-5 text-center text-slate-500 text-xs sm:text-sm border-t border-white/10">
+    <span class="font-black tracking-[0.2em] bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent" dir="ltr">GALAXY</span>
+    · ساخته‌شده برای تجربه‌ای کهکشانی ✨
+  </footer>
+</div>
+
+<!-- ==================== مودال ورود ==================== -->
+<div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#04070e]/80 backdrop-blur-md">
+  <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/15 relative" style="animation: popIn .35s ease both;">
+    <button onclick="closeLoginModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition cursor-pointer">✕</button>
+    <div class="text-center mb-6">
+      <div class="font-black text-2xl tracking-[0.2em] bg-gradient-to-r from-[#a78bfa] via-[#22d3ee] to-[#f472b6] bg-clip-text text-transparent" dir="ltr">GALAXY</div>
+      <h2 class="mt-2 text-lg font-extrabold text-white">ورود به پنل مدیریت گیم‌نت</h2>
+    </div>
+    <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1.5">نام کاربری</label>
+        <input id="login-username" type="text" required dir="ltr" placeholder="admin یا operator" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-none focus:border-[#a78bfa]" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1.5">رمز عبور</label>
+        <input id="login-password" type="password" required dir="ltr" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-none focus:border-[#a78bfa]" />
+      </div>
+      <div id="login-error" class="hidden text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></div>
+      <button type="submit" class="w-full py-3.5 rounded-xl font-extrabold text-sm text-white bg-gradient-to-r from-[#7c3aed] via-[#4f46e5] to-[#0891b2] hover:brightness-110 transition cursor-pointer">🚀 ورود به پنل</button>
+    </form>
+    <div class="mt-5 pt-5 border-t border-white/10 grid grid-cols-2 gap-2.5">
+      <button type="button" onclick="quickFillLogin('admin')" class="py-2.5 px-3 rounded-xl border border-[#a78bfa]/40 bg-[#7c3aed]/15 hover:bg-[#7c3aed]/30 text-xs font-bold text-[#ddd6fe] cursor-pointer">👑 پر کردن مدیر</button>
+      <button type="button" onclick="quickFillLogin('operator')" class="py-2.5 px-3 rounded-xl border border-[#22d3ee]/40 bg-[#0891b2]/15 hover:bg-[#0891b2]/30 text-xs font-bold text-[#cffafe] cursor-pointer">🎧 پر کردن اپراتور</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== نمای ۲: پنل مدیریت ==================== -->
+<div id="panel-view" class="hidden min-h-screen flex flex-col lg:flex-row">
+  <div id="mobile-header" class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[#070b14]/90 backdrop-blur-xl border-b border-white/10">
+    <div class="flex items-center gap-2.5">
+      <button onclick="toggleMobileSidebar()" class="p-2 rounded-xl bg-white/5 border border-white/10 text-white">☰</button>
+      <span class="font-black text-base tracking-[0.18em] bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent" dir="ltr">GALAXY</span>
+    </div>
+    <button onclick="goToLanding()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300">صفحه معرفی</button>
+  </div>
+
+  <aside id="sidebar" class="fixed lg:sticky top-0 right-0 z-40 h-screen w-72 bg-[#090f1e]/95 backdrop-blur-xl border-l border-white/10 flex flex-col justify-between p-5 transform translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <div class="font-black text-xl tracking-[0.2em] bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent" dir="ltr">GALAXY</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">پنل مدیریت گیم‌نت</div>
+        </div>
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg bg-white/5 text-slate-300">✕</button>
+      </div>
+      <nav id="sidebar-nav" class="space-y-1.5"></nav>
+    </div>
+
+    <div class="pt-4 border-t border-white/10 space-y-2.5">
+      <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+        <div class="flex items-center justify-between">
+          <span id="sidebar-user-name" class="text-sm font-extrabold text-white"></span>
+          <span id="sidebar-user-role" class="text-[11px] font-bold px-2 py-0.5 rounded-full"></span>
+        </div>
+        <div class="mt-3 flex flex-col gap-1.5">
+          <button onclick="openChangePasswordModal()" class="w-full py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 text-xs font-bold transition cursor-pointer">🔑 تغییر رمز عبور</button>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="goToLanding()" class="py-2 px-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold transition cursor-pointer">🏠 معرفی</button>
+            <button onclick="handleLogout()" class="py-2 px-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold transition cursor-pointer">🚪 خروج</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 z-30 bg-black/60 hidden lg:hidden"></div>
+
+  <main id="panel-main" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+    <div id="panel-content"></div>
+  </main>
+</div>
+
+<!-- ==================== مودال ویرایش تراکنش ==================== -->
+<div id="edit-tx-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+  <div class="glass-card w-full max-w-md rounded-3xl p-6 border border-white/15">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-base font-extrabold text-white">✏️ ویرایش تراکنش</h3>
+      <button onclick="closeModal('edit-tx-modal')" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+    </div>
+    <form onsubmit="handleEditTxSubmit(event)" class="space-y-3.5">
+      <input type="hidden" id="edit-tx-id" />
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">بخش</label>
+        <select id="edit-tx-type" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1224] border border-white/15 text-white text-sm">
+          <option value="ps5">🎮 PS5</option>
+          <option value="fridge">🧊 یخچال</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">شرح</label>
+        <input id="edit-tx-title" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">تاریخ</label>
+          <input id="edit-tx-date" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">ساعت</label>
+          <input id="edit-tx-time" type="time" required class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">مبلغ (تومان)</label>
+        <input id="edit-tx-amount" type="number" min="0" step="1000" required class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#22d3ee] text-white text-xs font-extrabold cursor-pointer">💾 ذخیره تغییرات</button>
+        <button type="button" onclick="closeModal('edit-tx-modal')" class="px-4 py-2.5 rounded-xl bg-white/10 text-slate-300 text-xs font-bold cursor-pointer">انصراف</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== مودال تغییر رمز عبور ==================== -->
+<div id="password-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+  <div class="glass-card w-full max-w-sm rounded-3xl p-6 border border-white/15">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-base font-extrabold text-white">🔑 تغییر رمز عبور</h3>
+      <button onclick="closeModal('password-modal')" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+    </div>
+    <form onsubmit="handleSelfPasswordChange(event)" class="space-y-3.5">
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">رمز عبور فعلی</label>
+        <input id="cp-current" type="password" required dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">رمز عبور جدید</label>
+        <input id="cp-new" type="password" required minlength="4" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] text-white text-xs font-extrabold cursor-pointer">ذخیره رمز جدید</button>
+        <button type="button" onclick="closeModal('password-modal')" class="px-4 py-2.5 rounded-xl bg-white/10 text-slate-300 text-xs font-bold cursor-pointer">انصراف</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== مودال ثبت دستی دقیقه PS5 ==================== -->
+<div id="manual-ps5-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+  <div class="glass-card w-full max-w-sm rounded-3xl p-6 border border-white/15">
+    <div class="flex items-center justify-between mb-4">
+      <h3 id="manual-ps5-title" class="text-base font-extrabold text-white">🎮 ثبت دستی دقیقه</h3>
+      <button onclick="closeModal('manual-ps5-modal')" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+    </div>
+    <form onsubmit="handleManualPs5Submit(event)" class="space-y-4">
+      <input type="hidden" id="manual-ps5-id" />
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1.5">مدت زمان بازی (دقیقه)</label>
+        <input id="manual-ps5-minutes" type="number" min="1" max="1440" value="60" oninput="updateManualPs5Preview()" required class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      </div>
+      <div class="p-3.5 rounded-2xl bg-[#7c3aed]/15 border border-[#a78bfa]/30 flex items-center justify-between text-sm">
+        <span class="text-slate-300">مبلغ محاسبه‌شده:</span>
+        <span id="manual-ps5-cost" class="font-black text-[#22d3ee]">۱۲۰,۰۰۰ تومان</span>
+      </div>
+      <div class="flex gap-2">
+        <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#0891b2] text-white text-xs font-extrabold cursor-pointer">ثبت در گزارش فروش</button>
+        <button type="button" onclick="closeModal('manual-ps5-modal')" class="px-4 py-3 rounded-xl bg-white/10 text-slate-300 text-xs font-bold cursor-pointer">انصراف</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== مودال تسویه و پایان بازی PS5 ==================== -->
+<div id="checkout-ps5-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+  <div class="glass-card w-full max-w-sm rounded-3xl p-6 border border-white/15">
+    <div class="flex items-center justify-between mb-4">
+      <h3 id="checkout-ps5-title" class="text-base font-extrabold text-white">🧾 پایان و تسویه بازی</h3>
+      <button onclick="closeModal('checkout-ps5-modal')" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+    </div>
+    <input type="hidden" id="checkout-ps5-id" />
+    <div class="space-y-2.5 text-sm bg-black/30 p-4 rounded-2xl border border-white/10">
+      <div class="flex justify-between"><span class="text-slate-400">مدت زمان بازی:</span><b id="checkout-ps5-duration" class="text-white"></b></div>
+      <div class="flex justify-between"><span class="text-slate-400">نرخ ساعتی:</span><b id="checkout-ps5-rate" class="text-slate-200"></b></div>
+      <div class="pt-2 border-t border-white/10 flex justify-between text-base">
+        <span class="text-slate-300 font-bold">مبلغ قابل پرداخت:</span>
+        <b id="checkout-ps5-cost" class="text-emerald-400 font-black"></b>
+      </div>
+    </div>
+    <div class="flex gap-2 mt-5">
+      <button onclick="confirmCheckoutPs5()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-extrabold cursor-pointer">✅ تایید و ثبت درآمد</button>
+      <button onclick="closeModal('checkout-ps5-modal')" class="px-4 py-3 rounded-xl bg-white/10 text-slate-300 text-xs font-bold cursor-pointer">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'galaxy_gaming_cafe_state_v1';
+
+(function initStars() {
+  const layer = document.getElementById('stars');
+  for (let i = 0; i < 95; i++) {
+    const s = document.createElement('span');
+    s.className = 'star';
+    const size = Math.random() * 2.4 + 1;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.animationDuration = (2 + Math.random() * 3.5) + 's';
+    layer.appendChild(s);
+  }
+})();
+
+function getDateStr(daysAgo = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function getPersianShortDate(dateStr) {
+  try {
+    const d = new Date(dateStr + 'T12:00:00');
+    return new Intl.DateTimeFormat('fa-IR', { month: 'short', day: 'numeric' }).format(d);
+  } catch {
+    return dateStr;
+  }
+}
+
+function formatToman(num) {
+  return Math.round(num).toLocaleString('fa-IR') + ' تومان';
+}
+
+function formatTimeHMS(totalSeconds) {
+  const h = Math.floor(totalSeconds / 3600);
+  const m = Math.floor((totalSeconds % 3600) / 60);
+  const s = totalSeconds % 60;
+  return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+}
+
+function parsePersianNumber(str) {
+  const map = { '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9' };
+  const normalized = String(str || '').replace(/[۰-۹]/g, ch => map[ch]);
+  const n = Number(normalized);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function createInitialState() {
+  const now = Date.now();
+  const consoles = Array.from({ length: 8 }, (_, idx) => ({
+    id: idx + 1,
+    name: `کنسول ${idx + 1}`,
+    active: false,
+    startedAt: null,
+  }));
+  consoles[0].active = true;
+  consoles[0].startedAt = now - (47 * 60 + 18) * 1000;
+  consoles[3].active = true;
+  consoles[3].startedAt = now - (23 * 60 + 42) * 1000;
+
+  const products = [
+    { id: 'p1', name: 'نوشابه کوکا', emoji: '🥤', price: 35000, stock: 24 },
+    { id: 'p2', name: 'انرژی‌زا هایپ', emoji: '⚡', price: 75000, stock: 16 },
+    { id: 'p3', name: 'آب معدنی', emoji: '💧', price: 15000, stock: 36 },
+    { id: 'p4', name: 'چیپس سرکه‌ای', emoji: '🥔', price: 40000, stock: 18 },
+    { id: 'p5', name: 'شکلات اسنیکرز', emoji: '🍫', price: 55000, stock: 14 },
+    { id: 'p6', name: 'آبمیوه سن‌ایچ', emoji: '🧃', price: 45000, stock: 20 },
+    { id: 'p7', name: 'آیس کافی', emoji: '🧋', price: 85000, stock: 12 },
+    { id: 'p8', name: 'پفک', emoji: '🧀', price: 35000, stock: 22 },
+  ];
+
+  const transactions = [
+    { id: 't1', type: 'ps5', title: 'کنسول ۲ (۹۰ دقیقه)', amount: 180000, operator: 'operator', date: getDateStr(0), time: '14:20' },
+    { id: 't2', type: 'fridge', title: 'انرژی‌زا هایپ × ۲', amount: 150000, operator: 'operator', date: getDateStr(0), time: '14:35', productId: 'p2', qty: 2 },
+    { id: 't3', type: 'ps5', title: 'کنسول ۵ (۱۲۰ دقیقه)', amount: 240000, operator: 'admin', date: getDateStr(0), time: '15:10' },
+    { id: 't4', type: 'fridge', title: 'آیس کافی × ۱', amount: 85000, operator: 'operator', date: getDateStr(0), time: '15:45', productId: 'p7', qty: 1 },
+    { id: 't5', type: 'ps5', title: 'کنسول ۷ (۶۰ دقیقه)', amount: 120000, operator: 'operator', date: getDateStr(0), time: '16:15' },
+    { id: 't6', type: 'fridge', title: 'چیپس سرکه‌ای × ۲', amount: 80000, operator: 'admin', date: getDateStr(0), time: '16:40', productId: 'p4', qty: 2 },
+  ];
+
+  return {
+    hourlyRate: 120000,
+    users: {
+      admin: { username: 'admin', password: 'Admin1254', role: 'admin', label: 'مدیر گیم‌نت' },
+      operator: { username: 'operator', password: 'operator123', role: 'operator', label: 'اپراتور شیفت' },
+    },
+    consoles,
+    products,
+    transactions,
+  };
+}
+
+let state = loadState();
+let currentUser = null;
+let activeTab = 'dashboard';
+let pendingTab = 'dashboard';
+let fridgeQuantities = {};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  const initial = createInitialState();
+  saveState(initial);
+  return initial;
+}
+
+function saveState(nextState = state) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch (e) {}
+}
+
+function showToast(message, type = 'success') {
+  const container = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  const colors = {
+    success: 'bg-emerald-950/90 border-emerald-400/40 text-emerald-200',
+    error: 'bg-rose-950/90 border-rose-400/40 text-rose-200',
+    info: 'bg-indigo-950/90 border-indigo-400/40 text-indigo-200',
+  };
+  el.className = `pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+  el.innerHTML = `<span>${type === 'success' ? '✅' : type === 'error' ? '⚠️' : 'ℹ️'}</span><span>${message}</span>`;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(10px)';
+    setTimeout(() => el.remove(), 300);
+  }, 3200);
+}
+
+function openAuthOrPanel(targetTab) {
+  pendingTab = targetTab || 'dashboard';
+  if (currentUser) enterPanel(pendingTab);
+  else {
+    document.getElementById('login-error').classList.add('hidden');
+    document.getElementById('login-modal').classList.remove('hidden');
+    document.getElementById('login-modal').classList.add('flex');
+  }
+}
+function closeLoginModal() {
+  document.getElementById('login-modal').classList.add('hidden');
+  document.getElementById('login-modal').classList.remove('flex');
+}
+function quickFillLogin(roleKey) {
+  const u = state.users[roleKey];
+  if (!u) return;
+  document.getElementById('login-username').value = u.username;
+  document.getElementById('login-password').value = u.password;
+}
+function handleLogin(e) {
+  e.preventDefault();
+  const username = document.getElementById('login-username').value.trim();
+  const password = document.getElementById('login-password').value;
+  const user = state.users[username];
+  const errEl = document.getElementById('login-error');
+  if (!user || user.password !== password) {
+    errEl.textContent = 'نام کاربری یا رمز عبور اشتباه است.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  errEl.classList.add('hidden');
+  currentUser = { username: user.username, role: user.role, label: user.label };
+  closeLoginModal();
+  const startTab = (currentUser.role === 'operator' && ['dashboard','settings','products'].includes(pendingTab)) ? 'ps5' : pendingTab;
+  enterPanel(startTab);
+  showToast(`خوش آمدید، ${currentUser.label}!`);
+}
+function handleLogout() { currentUser = null; goToLanding(); }
+function goToLanding() {
+  document.getElementById('panel-view').classList.add('hidden');
+  document.getElementById('landing-view').classList.remove('hidden');
+}
+function enterPanel(tab) {
+  activeTab = tab;
+  document.getElementById('landing-view').classList.add('hidden');
+  document.getElementById('panel-view').classList.remove('hidden');
+  renderSidebar();
+  renderActiveTab();
+}
+function toggleMobileSidebar() {
+  const sb = document.getElementById('sidebar');
+  const bd = document.getElementById('sidebar-backdrop');
+  const isClosed = sb.classList.contains('translate-x-full');
+  sb.classList.toggle('translate-x-full', !isClosed);
+  bd.classList.toggle('hidden', !isClosed);
+}
+function renderSidebar() {
+  const isAdmin = currentUser.role === 'admin';
+  const items = [
+    ...(isAdmin ? [{ id: 'dashboard', icon: '📊', label: 'گزارش کامل روزانه' }] : []),
+    { id: 'ps5', icon: '🎮', label: 'بخش PS5 (۸ کنسول)' },
+    { id: 'fridge', icon: '🧊', label: 'بخش یخچال' },
+    ...(isAdmin ? [{ id: 'products', icon: '📦', label: 'محصولات و موجودی' }] : []),
+    ...(isAdmin ? [{ id: 'settings', icon: '⚙️', label: 'تنظیمات و کاربران' }] : []),
+  ];
+  document.getElementById('sidebar-nav').innerHTML = items.map(item => `
+    <button onclick="switchTab('${item.id}')" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition cursor-pointer ${
+      activeTab === item.id ? 'bg-gradient-to-r from-[#7c3aed]/30 to-[#22d3ee]/20 border border-[#a78bfa]/50 text-white' : 'text-slate-400 hover:text-white hover:bg-white/5 border border-transparent'
+    }"><span>${item.icon}</span><span>${item.label}</span></button>
+  `).join('');
+  document.getElementById('sidebar-user-name').textContent = currentUser.label;
+  const roleBadge = document.getElementById('sidebar-user-role');
+  roleBadge.textContent = isAdmin ? '👑 مدیر' : '🎧 اپراتور';
+  roleBadge.className = isAdmin
+    ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#7c3aed]/25 text-[#c4b5fd] border border-[#a78bfa]/40'
+    : 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#22d3ee]/20 text-[#67e8f9] border border-[#22d3ee]/40';
+}
+function switchTab(tabId) {
+  activeTab = tabId;
+  renderSidebar();
+  renderActiveTab();
+  document.getElementById('sidebar').classList.add('translate-x-full');
+  document.getElementById('sidebar-backdrop').classList.add('hidden');
+}
+function renderActiveTab() {
+  const container = document.getElementById('panel-content');
+  if (activeTab === 'dashboard') renderDashboard(container);
+  else if (activeTab === 'ps5') renderPs5Section(container);
+  else if (activeTab === 'fridge') renderFridgeSection(container);
+  else if (activeTab === 'products') renderProductsSection(container);
+  else if (activeTab === 'settings') renderSettingsSection(container);
+}
+
+/* ==================== PS5 ==================== */
+function renderPs5Section(container) {
+  container.innerHTML = `
+    <div class="mb-6">
+      <h1 class="text-xl sm:text-2xl font-black text-white">🎮 بخش کنسول‌های PS5</h1>
+      <p class="text-xs sm:text-sm text-slate-400 mt-1">نرخ فعلی هر ساعت بازی: <b class="text-[#22d3ee]">${formatToman(state.hourlyRate)}</b></p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      ${state.consoles.map(c => {
+        const elapsedSec = c.active ? Math.max(0, Math.floor((Date.now() - c.startedAt) / 1000)) : 0;
+        const cost = c.active ? Math.ceil((elapsedSec / 3600) * state.hourlyRate / 1000) * 1000 : 0;
+        return `
+          <div class="glass-card rounded-3xl p-5 flex flex-col justify-between border ${c.active ? 'border-[#22d3ee]/50' : 'border-white/10'}">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="font-extrabold text-white text-base">${c.name}</div>
+                <span class="text-xs font-mono px-2 py-1 rounded-lg bg-white/5 text-slate-400" dir="ltr">PS5-${c.id}</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-black/35 border border-white/5 text-center mb-4">
+                <div id="ps5-timer-${c.id}" class="text-2xl font-black font-mono ${c.active ? 'text-[#22d3ee]' : 'text-slate-600'}" dir="ltr">${c.active ? formatTimeHMS(elapsedSec) : '00:00:00'}</div>
+                <div class="mt-2 pt-2 border-t border-white/5 flex items-center justify-between text-xs">
+                  <span class="text-slate-400">مبلغ فعلی:</span>
+                  <b id="ps5-cost-${c.id}" class="${c.active ? 'text-amber-300' : 'text-slate-500'}">${formatToman(cost)}</b>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-2">
+              ${c.active
+                ? `<button onclick="openCheckoutPs5(${c.id})" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white text-xs font-extrabold cursor-pointer">⏹ پایان و تسویه حساب</button>`
+                : `<button onclick="startPs5(${c.id})" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] text-white text-xs font-extrabold cursor-pointer">▶ شروع بازی</button>`
+              }
+              <button onclick="openManualPs5(${c.id})" class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-bold cursor-pointer">⏱ ثبت دستی دقیقه</button>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+setInterval(() => {
+  if (!currentUser || activeTab !== 'ps5') return;
+  state.consoles.forEach(c => {
+    if (!c.active) return;
+    const timerEl = document.getElementById(`ps5-timer-${c.id}`);
+    const costEl = document.getElementById(`ps5-cost-${c.id}`);
+    if (!timerEl || !costEl) return;
+    const elapsedSec = Math.max(0, Math.floor((Date.now() - c.startedAt) / 1000));
+    const cost = Math.ceil((elapsedSec / 3600) * state.hourlyRate / 1000) * 1000;
+    timerEl.textContent = formatTimeHMS(elapsedSec);
+    costEl.textContent = formatToman(cost);
+  });
+}, 1000);
+
+function startPs5(id) {
+  const c = state.consoles.find(x => x.id === id);
+  if (!c) return;
+  c.active = true; c.startedAt = Date.now();
+  saveState(); renderActiveTab(); showToast(`${c.name} روشن شد.`);
+}
+function openCheckoutPs5(id) {
+  const c = state.consoles.find(x => x.id === id);
+  if (!c || !c.active) return;
+  const elapsedSec = Math.max(60, Math.floor((Date.now() - c.startedAt) / 1000));
+  const mins = Math.max(1, Math.round(elapsedSec / 60));
+  const cost = Math.max(1000, Math.ceil((elapsedSec / 3600) * state.hourlyRate / 1000) * 1000);
+  document.getElementById('checkout-ps5-id').value = id;
+  document.getElementById('checkout-ps5-title').textContent = `🧾 تسویه ${c.name}`;
+  document.getElementById('checkout-ps5-duration').textContent = `${mins.toLocaleString('fa-IR')} دقیقه`;
+  document.getElementById('checkout-ps5-rate').textContent = formatToman(state.hourlyRate);
+  document.getElementById('checkout-ps5-cost').textContent = formatToman(cost);
+  openModal('checkout-ps5-modal');
+}
+function confirmCheckoutPs5() {
+  const id = Number(document.getElementById('checkout-ps5-id').value);
+  const c = state.consoles.find(x => x.id === id);
+  if (!c || !c.active) return;
+  const elapsedSec = Math.max(60, Math.floor((Date.now() - c.startedAt) / 1000));
+  const mins = Math.max(1, Math.round(elapsedSec / 60));
+  const cost = Math.max(1000, Math.ceil((elapsedSec / 3600) * state.hourlyRate / 1000) * 1000);
+  logTransaction('ps5', `${c.name} (${mins.toLocaleString('fa-IR')} دقیقه)`, cost);
+  c.active = false; c.startedAt = null;
+  saveState(); closeModal('checkout-ps5-modal'); renderActiveTab();
+  showToast(`تسویه ${c.name} ثبت شد.`);
+}
+function openManualPs5(id) {
+  const c = state.consoles.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('manual-ps5-id').value = id;
+  document.getElementById('manual-ps5-title').textContent = `⏱ ثبت دستی دقیقه — ${c.name}`;
+  document.getElementById('manual-ps5-minutes').value = 60;
+  updateManualPs5Preview();
+  openModal('manual-ps5-modal');
+}
+function updateManualPs5Preview() {
+  const mins = Number(document.getElementById('manual-ps5-minutes').value) || 0;
+  document.getElementById('manual-ps5-cost').textContent = formatToman(Math.ceil((mins / 60) * state.hourlyRate / 1000) * 1000);
+}
+function handleManualPs5Submit(e) {
+  e.preventDefault();
+  const id = Number(document.getElementById('manual-ps5-id').value);
+  const mins = Number(document.getElementById('manual-ps5-minutes').value);
+  const c = state.consoles.find(x => x.id === id);
+  if (!c || mins <= 0) return;
+  const cost = Math.max(1000, Math.ceil((mins / 60) * state.hourlyRate / 1000) * 1000);
+  logTransaction('ps5', `${c.name} (دستی: ${mins.toLocaleString('fa-IR')} دقیقه)`, cost);
+  saveState(); closeModal('manual-ps5-modal'); showToast('ثبت شد.');
+}
+
+/* ==================== یخچال ==================== */
+function renderFridgeSection(container) {
+  container.innerHTML = `
+    <div class="mb-6">
+      <h1 class="text-xl sm:text-2xl font-black text-white">🧊 بخش یخچال و فروش سریع</h1>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      ${state.products.map(p => {
+        const qty = fridgeQuantities[p.id] || 1;
+        const outOfStock = p.stock <= 0;
+        return `
+          <div class="glass-card rounded-3xl p-5 flex flex-col justify-between border ${outOfStock ? 'border-rose-500/30 opacity-70' : 'border-white/10'}">
+            <div>
+              <div class="flex items-start justify-between mb-3">
+                <span class="text-4xl">${p.emoji || '🥤'}</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300">موجودی: ${p.stock.toLocaleString('fa-IR')}</span>
+              </div>
+              <h3 class="text-base font-extrabold text-white">${p.name}</h3>
+              <div class="mt-1 text-sm font-black text-[#22d3ee]">${formatToman(p.price)}</div>
+            </div>
+            <div class="mt-5 space-y-2.5">
+              <div class="flex items-center justify-between bg-black/35 rounded-xl p-1.5 border border-white/10">
+                <button onclick="changeFridgeQty('${p.id}', -1)" ${outOfStock ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-white/10 text-white font-bold cursor-pointer">−</button>
+                <span class="font-extrabold text-sm text-white">${qty.toLocaleString('fa-IR')}</span>
+                <button onclick="changeFridgeQty('${p.id}', 1)" ${outOfStock ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-white/10 text-white font-bold cursor-pointer">+</button>
+              </div>
+              <button onclick="sellProduct('${p.id}')" ${outOfStock ? 'disabled' : ''} class="w-full py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-[#0891b2] to-[#7c3aed] cursor-pointer">
+                ${outOfStock ? 'ناموجود' : `🛒 ثبت فروش (${formatToman(p.price * qty)})`}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+function changeFridgeQty(productId, delta) {
+  const p = state.products.find(x => x.id === productId);
+  if (!p) return;
+  const current = fridgeQuantities[productId] || 1;
+  fridgeQuantities[productId] = Math.max(1, Math.min(p.stock || 1, current + delta));
+  renderActiveTab();
+}
+function sellProduct(productId) {
+  const p = state.products.find(x => x.id === productId);
+  if (!p) return;
+  const qty = fridgeQuantities[productId] || 1;
+  if (p.stock < qty) { showToast('موجودی کافی نیست!', 'error'); return; }
+  p.stock -= qty;
+  const total = p.price * qty;
+  logTransaction('fridge', `${p.name} × ${qty.toLocaleString('fa-IR')}`, total, { productId: p.id, qty });
+  fridgeQuantities[productId] = 1;
+  saveState(); renderActiveTab(); showToast(`فروش ${p.name} ثبت شد.`);
+}
+
+/* ==================== گزارش کامل + ویرایش و حذف تراکنش ==================== */
+function renderDashboard(container) {
+  const today = getDateStr(0);
+  const todayTx = state.transactions.filter(t => t.date === today);
+  const ps5Today = todayTx.filter(t => t.type === 'ps5').reduce((s, t) => s + t.amount, 0);
+  const fridgeToday = todayTx.filter(t => t.type === 'fridge').reduce((s, t) => s + t.amount, 0);
+  const totalToday = ps5Today + fridgeToday;
+
+  const last7Days = Array.from({ length: 7 }, (_, i) => {
+    const dStr = getDateStr(6 - i);
+    const dayTx = state.transactions.filter(t => t.date === dStr);
+    const ps5 = dayTx.filter(t => t.type === 'ps5').reduce((s, t) => s + t.amount, 0);
+    const fridge = dayTx.filter(t => t.type === 'fridge').reduce((s, t) => s + t.amount, 0);
+    return { date: dStr, label: getPersianShortDate(dStr), ps5, fridge, total: ps5 + fridge };
+  });
+  const maxDayRev = Math.max(100000, ...last7Days.map(d => d.total));
+
+  container.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-black text-white print-text-dark">📊 گزارش کامل روزانه GALAXY</h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">امکان ویرایش یا حذف تراکنش‌های اشتباه در جدول زیر فعال است</p>
+      </div>
+      <div class="flex items-center gap-2 no-print">
+        <button onclick="exportCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold cursor-pointer">📥 خروجی CSV</button>
+        <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-[#7c3aed]/25 border border-[#a78bfa]/40 text-[#ddd6fe] text-xs font-extrabold cursor-pointer">🖨 چاپ گزارش</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+      <div class="glass-card print-card rounded-3xl p-5 border border-[#a78bfa]/30">
+        <div class="text-xs text-slate-400 font-bold">🎮 درآمد PS5 امروز</div>
+        <div class="mt-2 text-xl font-black text-[#c4b5fd] print-text-dark">${formatToman(ps5Today)}</div>
+      </div>
+      <div class="glass-card print-card rounded-3xl p-5 border border-[#22d3ee]/30">
+        <div class="text-xs text-slate-400 font-bold">🧊 درآمد یخچال امروز</div>
+        <div class="mt-2 text-xl font-black text-[#67e8f9] print-text-dark">${formatToman(fridgeToday)}</div>
+      </div>
+      <div class="glass-card print-card rounded-3xl p-5 border border-emerald-400/35">
+        <div class="text-xs text-slate-400 font-bold">💰 مجموع درآمد امروز</div>
+        <div class="mt-2 text-xl font-black text-emerald-400 print-text-dark">${formatToman(totalToday)}</div>
+      </div>
+      <div class="glass-card print-card rounded-3xl p-5 border border-amber-400/30">
+        <div class="text-xs text-slate-400 font-bold">🧾 تعداد تراکنش‌های امروز</div>
+        <div class="mt-2 text-xl font-black text-amber-300 print-text-dark">${todayTx.length.toLocaleString('fa-IR')} تراکنش</div>
+      </div>
+    </div>
+
+    <div class="glass-card print-card rounded-3xl p-5 sm:p-6 mb-6">
+      <h2 class="text-base font-extrabold text-white print-text-dark mb-5">📈 نمودار درآمد ۷ روز اخیر</h2>
+      <div class="h-44 flex items-end justify-between gap-2 sm:gap-4 pt-4">
+        ${last7Days.map(d => {
+          const ps5Pct = Math.round((d.ps5 / maxDayRev) * 100);
+          const fridgePct = Math.round((d.fridge / maxDayRev) * 100);
+          return `
+            <div class="flex-1 flex flex-col items-center h-full justify-end">
+              <div class="w-full max-w-[42px] h-full flex flex-col justify-end gap-0.5">
+                <div style="height: ${Math.max(fridgePct, d.fridge > 0 ? 4 : 0)}%" class="w-full rounded-t-md bg-gradient-to-t from-[#0891b2] to-[#22d3ee]"></div>
+                <div style="height: ${Math.max(ps5Pct, d.ps5 > 0 ? 4 : 0)}%" class="w-full rounded-b-md bg-gradient-to-t from-[#6d28d9] to-[#a78bfa]"></div>
+              </div>
+              <div class="mt-2 text-[10px] sm:text-xs text-slate-400 font-bold">${d.label}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="glass-card print-card rounded-3xl p-5 sm:p-6">
+      <h2 class="text-base font-extrabold text-white print-text-dark mb-4">🧾 تراکنش‌ها و سشن‌ها</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-right text-xs sm:text-sm">
+          <thead>
+            <tr class="text-slate-400 border-b border-white/10">
+              <th class="pb-3 font-bold">بخش</th>
+              <th class="pb-3 font-bold">شرح</th>
+              <th class="pb-3 font-bold">کاربر</th>
+              <th class="pb-3 font-bold">تاریخ و ساعت</th>
+              <th class="pb-3 font-bold">مبلغ</th>
+              <th class="pb-3 font-bold no-print">عملیات</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            ${state.transactions.length === 0 ? `
+              <tr><td colspan="6" class="py-6 text-center text-slate-500">تراکنشی ثبت نشده است.</td></tr>
+            ` : state.transactions.map(t => `
+              <tr class="hover:bg-white/[0.03]">
+                <td class="py-3">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                    t.type === 'ps5' ? 'bg-[#7c3aed]/20 text-[#c4b5fd]' : 'bg-[#22d3ee]/15 text-[#67e8f9]'
+                  }">${t.type === 'ps5' ? '🎮 PS5' : '🧊 یخچال'}</span>
+                </td>
+                <td class="py-3 font-bold text-white print-text-dark">${t.title}</td>
+                <td class="py-3 text-slate-300 font-mono text-xs">${t.operator}</td>
+                <td class="py-3 text-slate-400 text-xs">${getPersianShortDate(t.date)} · ${t.time}</td>
+                <td class="py-3 font-black text-emerald-400 print-text-dark">${formatToman(t.amount)}</td>
+                <td class="py-3 no-print">
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="openEditTx('${t.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 text-xs font-bold cursor-pointer">✏️ ویرایش</button>
+                    <button onclick="deleteTransaction('${t.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-300 text-xs font-bold cursor-pointer">🗑 حذف</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openEditTx(txId) {
+  const tx = state.transactions.find(x => x.id === txId);
+  if (!tx) return;
+  document.getElementById('edit-tx-id').value = tx.id;
+  document.getElementById('edit-tx-type').value = tx.type;
+  document.getElementById('edit-tx-title').value = tx.title;
+  document.getElementById('edit-tx-date').value = tx.date;
+  document.getElementById('edit-tx-time').value = tx.time;
+  document.getElementById('edit-tx-amount').value = tx.amount;
+  openModal('edit-tx-modal');
+}
+
+function handleEditTxSubmit(e) {
+  e.preventDefault();
+  const id = document.getElementById('edit-tx-id').value;
+  const tx = state.transactions.find(x => x.id === id);
+  if (!tx) return;
+  tx.type = document.getElementById('edit-tx-type').value;
+  tx.title = document.getElementById('edit-tx-title').value.trim();
+  tx.date = document.getElementById('edit-tx-date').value;
+  tx.time = document.getElementById('edit-tx-time').value;
+  tx.amount = Math.max(0, Number(document.getElementById('edit-tx-amount').value) || 0);
+  saveState();
+  closeModal('edit-tx-modal');
+  renderActiveTab();
+  showToast('تراکنش با موفقیت ویرایش شد.');
+}
+
+function deleteTransaction(txId) {
+  const idx = state.transactions.findIndex(x => x.id === txId);
+  if (idx === -1) return;
+  const tx = state.transactions[idx];
+
+  if (!confirm(`آیا از حذف تراکنش «${tx.title}» مطمئن هستید؟`)) return;
+
+  // اگر تراکنش یخچال بود و اطلاعات محصول داشت، امکان بازگردانی موجودی را بده
+  if (tx.type === 'fridge' && tx.productId && tx.qty) {
+    const prod = state.products.find(p => p.id === tx.productId);
+    if (prod && confirm(`آیا ${tx.qty} عدد به موجودی «${prod.name}» بازگردانده شود؟`)) {
+      prod.stock += Number(tx.qty) || 0;
+    }
+  }
+
+  state.transactions.splice(idx, 1);
+  saveState();
+  renderActiveTab();
+  showToast('تراکنش حذف شد.', 'info');
+}
+
+function logTransaction(type, title, amount, meta = {}) {
+  const now = new Date();
+  const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  state.transactions.unshift({
+    id: 'tx_' + Date.now(),
+    type,
+    title,
+    amount,
+    operator: currentUser ? currentUser.username : 'admin',
+    date: getDateStr(0),
+    time,
+    ...meta,
+  });
+}
+
+function exportCSV() {
+  const headers = ['شناسه', 'بخش', 'شرح', 'کاربر', 'تاریخ', 'ساعت', 'مبلغ (تومان)'];
+  const rows = state.transactions.map(t => [t.id, t.type, `"${t.title}"`, t.operator, t.date, t.time, t.amount]);
+  const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `galaxy-report-${getDateStr(0)}.csv`; a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ==================== محصولات و تنظیمات ==================== */
+function renderProductsSection(container) {
+  container.innerHTML = `
+    <h1 class="text-xl sm:text-2xl font-black text-white mb-6">📦 مدیریت محصولات و موجودی یخچال</h1>
+    <form onsubmit="handleAddProduct(event)" class="glass-card rounded-3xl p-5 mb-6 grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
+      <input id="np-name" type="text" required placeholder="نام محصول" class="px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      <input id="np-emoji" type="text" value="🥤" class="px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm text-center" />
+      <input id="np-price" type="number" min="1000" step="1000" required placeholder="قیمت" class="px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      <input id="np-stock" type="number" min="0" required value="15" class="px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      <button type="submit" class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#22d3ee] text-white text-xs font-extrabold cursor-pointer">➕ افزودن</button>
+    </form>
+    <div class="glass-card rounded-3xl p-5 space-y-2">
+      ${state.products.map(p => `
+        <div class="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-white/5">
+          <div class="font-bold text-white">${p.emoji} ${p.name} — <span class="text-[#22d3ee]">${formatToman(p.price)}</span> (موجودی: ${p.stock})</div>
+          <div class="flex gap-2">
+            <button onclick="restockProduct('${p.id}', 10)" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold cursor-pointer">+۱۰</button>
+            <button onclick="deleteProduct('${p.id}')" class="px-3 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-xs font-bold cursor-pointer">حذف</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+function handleAddProduct(e) {
+  e.preventDefault();
+  const name = document.getElementById('np-name').value.trim();
+  const emoji = document.getElementById('np-emoji').value.trim() || '🥤';
+  const price = Number(document.getElementById('np-price').value);
+  const stock = Number(document.getElementById('np-stock').value);
+  state.products.push({ id: 'p_' + Date.now(), name, emoji, price, stock });
+  saveState(); renderActiveTab();
+}
+function restockProduct(id, amount) {
+  const p = state.products.find(x => x.id === id);
+  if (!p) return;
+  p.stock += amount; saveState(); renderActiveTab();
+}
+function deleteProduct(id) {
+  state.products = state.products.filter(x => x.id !== id);
+  saveState(); renderActiveTab();
+}
+
+function renderSettingsSection(container) {
+  container.innerHTML = `
+    <h1 class="text-xl sm:text-2xl font-black text-white mb-6">⚙️ تنظیمات سیستم</h1>
+    <div class="glass-card rounded-3xl p-6 max-w-md space-y-4">
+      <form onsubmit="handleUpdateRate(event)" class="space-y-3">
+        <label class="block text-xs font-bold text-slate-300">نرخ هر ساعت PS5 (تومان)</label>
+        <input id="setting-rate" type="number" min="10000" step="5000" value="${state.hourlyRate}" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+        <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] text-white text-xs font-extrabold cursor-pointer">💾 ذخیره نرخ</button>
+      </form>
+      <button onclick="resetDemoData()" class="px-4 py-2 rounded-xl bg-rose-500/15 text-rose-300 text-xs font-bold cursor-pointer">🔄 بازنشانی داده‌های نمونه</button>
+    </div>
+  `;
+}
+function handleUpdateRate(e) {
+  e.preventDefault();
+  state.hourlyRate = Number(document.getElementById('setting-rate').value) || state.hourlyRate;
+  saveState(); showToast('نرخ جدید ذخیره شد.');
+}
+function resetDemoData() {
+  localStorage.removeItem(STORAGE_KEY);
+  state = createInitialState();
+  saveState(); renderActiveTab(); showToast('داده‌ها بازنشانی شدند.', 'info');
+}
+
+function openModal(id) { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); }
+function closeModal(id) { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); }
+function openChangePasswordModal() { document.getElementById('cp-current').value = ''; document.getElementById('cp-new').value = ''; openModal('password-modal'); }
+function handleSelfPasswordChange(e) {
+  e.preventDefault();
+  const cur = document.getElementById('cp-current').value;
+  const next = document.getElementById('cp-new').value;
+  const userObj = state.users[currentUser.username];
+  if (userObj.password !== cur) { showToast('رمز فعلی اشتباه است!', 'error'); return; }
+  userObj.password = next; saveState(); closeModal('password-modal'); showToast('رمز تغییر یافت.');
+}
+</script>
+</body>
+</html>
+اگر بخواهی این قابلیت را برای اپراتور هم فعال کنی (یا فقط برای مدیر بماند)، یا در بخش PS5 هم دکمه «لغو/حذف سشن فعال بدون ثبت درآمد» اضافه شود، بگو تا همان را هم اضافه کنم.
+
+اره به فایل نهایی ادیت کن بقرست
+
+فایل نهایی شما با نام galaxy_ps5-v2.html آماده شد:
+
+HTML icon
+galaxy_ps5-v2
+ HTML 
+تغییرات اعمال‌شده در این نسخه:
+حذف و ویرایش تراکنش‌ها برای هر دو نقش مدیر و اپراتور (اپراتور حالا به تب «تراکنش‌های ثبت‌شده» دسترسی دارد و می‌تواند موارد اشتباه را اصلاح یا حذف کند، بدون اینکه آمار کلی درآمد یا نمودارهای مدیریتی را ببیند).
+
+دکمه «لغو سشن فعال (بدون ثبت درآمد)» در بخش PS5 روی کنسول‌های روشن، تا اگر کنسولی اشتباهی استارت خورد، بتوانید آن را بدون ثبت مبلغ در گزارش‌ها لغو کنید.
+
+بازگردانی خودکار موجودی یخچال هنگام حذف تراکنش‌های مربوط به بخش یخچال (با پیام تأییدیه).
+
+بهم نشون بده سایت.
+
+من نمی‌توانم مستقیماً صفحه‌ی زنده behsa20.github.io/galaxyiran را در این پنجره باز یا رندر کنم، اما می‌توانم بگویم در نسخه‌ی نهایی galaxy_ps5-v2.html دقیقاً چه بخش‌هایی نمایش داده می‌شود و چطور آن را در مرورگر یا روی GitHub Pages ببینید.   
+galaxy_ps5-v2.html
+
+نمای کلی بخش‌های سایت در نسخه نهایی
+صفحه معرفی (Landing Page): هدر کهکشانی GALAXY، کارت‌های امکانات (۸ کنسول PS5، یخچال، گزارش کامل با ویرایش و حذف)، آمار سریع و اطلاعات حساب‌های ورود (admin و operator).
+
+بخش PS5: ۸ کارت کنسول با تایمر زنده، محاسبه‌ی مبلغ، ثبت دستی دقیقه، دکمه‌ی پایان و تسویه حساب و دکمه‌ی لغو سشن فعال (بدون ثبت درآمد) برای سشن‌های روشن.
+
+بخش یخچال: کارت محصولات آماده با کنترل تعداد، محاسبه‌ی مبلغ و کسر خودکار از موجودی.
+
+گزارش کامل / تراکنش‌های ثبت‌شده: جدول تراکنش‌ها همراه با دکمه‌های ویرایش و حذف (با امکان بازگردانی خودکار موجودی یخچال هنگام حذف فروش)، به‌علاوه‌ی KPIها، نمودار ۷ روز، CSV و چاپ برای مدیر.
+
+
+galaxy_ps5-v2.html
+راه سریع برای دیدن سایت
+فایل galaxy_ps5-v2.html را روی سیستم خود باز کنید (دوبار کلیک در مرورگر) و با حساب admin یا operator وارد شوید تا همه‌ی تغییرها را محلی ببینید.   
+galaxy_ps5-v2.html
+
+برای به‌روزرسانی لینک behsa20.github.io/galaxyiran، این فایل را در مخزن GitHub Pages با نام index.html جایگزین و منتشر کنید.
+
+اسم اپراتور نمیشه زد فقط رمزه که هر اپراتور نام کاربری و رمز عبور به اسم خودش بتونه داشته باشه یعنی مدیر بتونه ثبت بکنهflاسم اپراتور نمیشه زد فقط رمزه که هر اپراتور نام کاربری و رمز عبور به اسم خودش بتونه داشته باشه یعنی مدیر بتونه ثبت بکنه
+
+در نسخه‌ی قبلی، پنل فقط یک حساب ثابت operator داشت و مدیر نمی‌توانست اپراتورهای جدید با نام، نام کاربری و رمز مستقل ثبت کند. این قابلیت در فایل نهایی galaxy_ps5-v3.html اضافه شد:   
+galaxy_ps5-v2.html
+
+HTML icon
+galaxy_ps5-v3
+ HTML 
+چه چیزی تغییر کرد؟
+ثبت اپراتورهای متعدد توسط مدیر: در بخش تنظیمات سیستم فرم جدید ثبت اپراتور جدید اضافه شد تا مدیر برای هر اپراتور نام نمایشی، نام کاربری (انگلیسی) و رمز عبور جداگانه بسازد.
+
+مدیریت لیست اپراتورها: امکان مشاهده‌ی نام کاربری و رمز ثبت‌شده، تغییر رمز هر اپراتور و حذف حساب اپراتور به صورت مستقیم از همان بخش.
+
+نمایش نام اپراتور در تراکنش‌ها: در جدول تراکنش‌ها کنار نام کاربری، نام نمایشی اپراتور هم نشان داده می‌شود و ورود با نام کاربری‌های جدید در localStorage ذخیره می‌ماند.
+
+نحوه بررسی و تأیید عملکرد
+فایل galaxy_ps5-v3.html را در مرورگر باز کنید و با حساب مدیر (admin) وارد شوید.
+
+به تنظیمات سیستم بروید، یک اپراتور جدید بسازید و بعد از رفرش صفحه، با همان نام کاربری و رمز وارد شوید تا صحت ذخیره و ورود را بررسی کنید.
+
+اگر نیاز به تغییر دیگری در سیستم کاربران دارید:
+
+محدود کردن دسترسی حذف
+
+مخفی کردن رمز در لیست
+
+آماده‌سازی برای GitHub Pages
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Analyzing
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GALAXY | پنل مدیریت گیم‌نت PS5 و یخچال</title>
+<meta name="description" content="GALAXY — پنل مدیریت گیم‌نت: کنسول‌های PS5، یخچال، موجودی و گزارش فروش روزانه" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  * { box-sizing: border-box; font-family: "Vazirmatn", system-ui, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh;
+    color: #e2e8f0;
+    background: #070b14;
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  /* ---------- پس‌زمینه کهکشانی ---------- */
+  .bg-cosmic {
+    position: fixed; inset: 0; z-index: -3;
+    background:
+      radial-gradient(1000px 600px at 50% 8%, rgba(124, 58, 237, 0.24), rgba(7, 11, 20, 0.94) 72%),
+      radial-gradient(700px 500px at 15% 85%, rgba(34, 211, 238, 0.14), transparent 70%),
+      radial-gradient(600px 400px at 85% 65%, rgba(244, 114, 182, 0.10), transparent 70%),
+      linear-gradient(180deg, #070b14 0%, #090e1c 55%, #060911 100%);
+  }
+  .stars-layer { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+  .star { position: absolute; border-radius: 50%; background: #fff; animation: twinkle 3s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: .12; transform: scale(.75); } 50% { opacity: 1; transform: scale(1.3); } }
+  .orb { position: fixed; border-radius: 50%; filter: blur(95px); z-index: -2; animation: drift 16s ease-in-out infinite; pointer-events: none; }
+  .orb1 { width: 520px; height: 520px; top: -180px; right: -140px; background: rgba(124,58,237,.38); }
+  .orb2 { width: 460px; height: 460px; bottom: -200px; left: -140px; background: rgba(34,211,238,.22); animation-delay: -7s; }
+  @keyframes drift {
+    0% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(50px,-36px) scale(1.14); }
+    66% { transform: translate(-36px,30px) scale(.93); }
+    100% { transform: translate(0,0) scale(1); }
+  }
+  .floater { position: fixed; z-index: -1; animation: floaty 5.5s ease-in-out infinite; pointer-events: none; opacity: 0.75; }
+  @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-18px) rotate(6deg); } }
+
+  /* ---------- انیمیشن‌ها و افکت‌ها ---------- */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes popIn { 0% { opacity: 0; transform: scale(.86) translateY(14px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes gradShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  @keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.75); } }
+  @keyframes shine { from { transform: translateX(240%) skewX(-18deg); } to { transform: translateX(-240%) skewX(-18deg); } }
+
+  .galaxy-title {
+    font-size: clamp(3.4rem, 13vw, 8.2rem);
+    font-weight: 900; line-height: 1.02; letter-spacing: .16em;
+    background: linear-gradient(90deg, #a78bfa, #22d3ee, #f472b6, #fbbf24, #a78bfa);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: gradShift 7s ease infinite, popIn .7s cubic-bezier(.2,.9,.3,1.3) both .1s;
+    filter: drop-shadow(0 0 40px rgba(139,92,246,.55));
+  }
+  .btn-shine { position: relative; overflow: hidden; }
+  .btn-shine::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent);
+    animation: shine 2.8s ease-in-out infinite;
+  }
+  .glass-card {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .dot-pulse { animation: pulseDot 1.4s infinite; }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #070b14; }
+  ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.4); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(139, 92, 246, 0.7); }
+
+  @media print {
+    body { background: #fff !important; color: #111 !important; }
+    .no-print, .bg-cosmic, .stars-layer, .orb, .floater, #sidebar, #mobile-header, #toast-container { display: none !important; }
+    #panel-view { display: block !important; }
+    #panel-main { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+    .print-card { background: #fff !important; color: #111 !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    .print-text-dark { color: #111 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-cosmic"></div>
+<div class="stars-layer" id="stars"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<div id="toast-container" class="fixed bottom-5 left-5 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+<!-- ==================== نمای ۱: صفحه معرفی ==================== -->
+<div id="landing-view" class="relative min-h-screen">
+  <span class="floater" style="top: 16%; right: 7%; font-size: 2.8rem; animation-delay: -.8s;">🎮</span>
+  <span class="floater" style="top: 30%; left: 6%; font-size: 2.2rem; animation-delay: -2.2s;">🧊</span>
+  <span class="floater" style="bottom: 18%; right: 12%; font-size: 2.2rem; animation-delay: -1.4s;">🚀</span>
+  <span class="floater" style="bottom: 28%; left: 10%; font-size: 1.9rem; animation-delay: -3.1s;">⭐</span>
+
+  <nav class="sticky top-0 z-40 flex items-center justify-between gap-4 px-4 sm:px-10 py-3.5 bg-[#070b14]/75 backdrop-blur-xl border-b border-white/10" style="animation: fadeDown .6s ease both;">
+    <div class="font-black text-lg tracking-[0.18em] bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent" dir="ltr">GALAXY</div>
+    <div class="hidden sm:flex items-center gap-6 md:gap-8 text-sm font-bold text-slate-300">
+      <a href="#home" class="hover:text-[#a78bfa] transition">خانه</a>
+      <a href="#features" class="hover:text-[#a78bfa] transition">امکانات</a>
+      <a href="#stats" class="hover:text-[#a78bfa] transition">آمار</a>
+      <a href="#accounts" class="hover:text-[#a78bfa] transition">حساب‌ها</a>
+    </div>
+    <button onclick="openAuthOrPanel('dashboard')" class="px-5 py-2.5 rounded-full font-extrabold text-sm text-white bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] shadow-[0_10px_26px_rgba(124,58,237,0.45)] hover:-translate-y-0.5 hover:scale-105 hover:brightness-110 transition cursor-pointer">
+      🚀 ورود به پنل
+    </button>
+  </nav>
+
+  <header id="home" class="max-w-5xl mx-auto px-5 pt-12 sm:pt-20 pb-16 text-center">
+    <span class="inline-flex items-center gap-2 border border-[#a78bfa]/40 bg-[#7c3aed]/15 text-[#ddd6fe] rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold" style="animation: popIn .6s cubic-bezier(.2,.9,.3,1.3) both;">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 dot-pulse"></span>
+      گیم‌نت آماده به کار است
+    </span>
+
+    <h1 class="galaxy-title mt-5" dir="ltr">GALAXY</h1>
+
+    <p class="mt-4 text-base sm:text-xl font-bold text-slate-200" style="animation: fadeUp .6s ease both .25s;">
+      پنل مدیریت گیم‌نت · کنسول‌های PS5 و یخچال
+    </p>
+    <p class="mt-3 mx-auto max-w-2xl text-slate-400 text-sm sm:text-base leading-8" style="animation: fadeUp .6s ease both .35s;">
+      مدیریت کامل گیم‌نت در یک پنل: ۸ کنسول PS5 با تایمر و محاسبه خودکار مبلغ بازی (و امکان لغو سشن فعال)،
+      فروش یخچال با کم شدن خودکار موجودی، و گزارش کامل درآمد روزانه با امکان ویرایش و حذف تراکنش‌ها.
+    </p>
+
+    <div class="mt-7 mx-auto flex items-center gap-3 max-w-xs" style="animation: fadeUp .6s ease both .45s;">
+      <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#a78bfa]/70"></span>
+      <span class="text-lg">🎮</span>
+      <span class="h-px flex-1 bg-gradient-to-r from-[#22d3ee]/70 to-transparent"></span>
+    </div>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3" style="animation: fadeUp .6s ease both .5s;">
+      <button onclick="openAuthOrPanel('dashboard')" class="btn-shine inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-extrabold text-base text-white bg-gradient-to-r from-[#7c3aed] via-[#4f46e5] to-[#0891b2] shadow-[0_14px_36px_rgba(124,58,237,0.45)] hover:-translate-y-1 hover:scale-[1.03] transition cursor-pointer">
+        🚀 ورود به پنل
+      </button>
+      <button onclick="openAuthOrPanel('ps5')" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-extrabold text-base text-slate-100 border border-white/20 bg-white/5 backdrop-blur-md hover:bg-white/15 hover:-translate-y-1 transition cursor-pointer">
+        🎮 بخش PS5
+      </button>
+      <button onclick="openAuthOrPanel('fridge')" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-extrabold text-base text-slate-100 border border-white/20 bg-white/5 backdrop-blur-md hover:bg-white/15 hover:-translate-y-1 transition cursor-pointer">
+        🧊 بخش یخچال
+      </button>
+    </div>
+  </header>
+
+  <section id="features" class="max-w-5xl mx-auto px-5 pt-8">
+    <div class="text-center">
+      <h2 class="text-2xl sm:text-3xl font-black">
+        امکانات <span class="bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent">پنل GALAXY</span>
+      </h2>
+      <p class="mt-2 text-slate-400 text-sm sm:text-base">هر آنچه برای مدیریت یک گیم‌نت حرفه‌ای نیاز دارید</p>
+    </div>
+
+    <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5 text-right">
+      <div class="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] hover:-translate-y-2 hover:border-[#a78bfa]/60 transition duration-300 p-6">
+        <span class="text-3xl">🎮</span>
+        <h3 class="mt-2 text-lg font-extrabold text-white">بخش PS5 — ۸ کنسول</h3>
+        <p class="mt-2 text-slate-400 text-sm leading-7">شروع و پایان بازی با تایمر زنده، ثبت دستی دقیقه و امکان لغو/حذف سشن فعال بدون ثبت درآمد.</p>
+      </div>
+      <div class="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] hover:-translate-y-2 hover:border-[#22d3ee]/60 transition duration-300 p-6">
+        <span class="text-3xl">🧊</span>
+        <h3 class="mt-2 text-lg font-extrabold text-white">بخش یخچال</h3>
+        <p class="mt-2 text-slate-400 text-sm leading-7">انتخاب محصول آماده، محاسبه خودکار مبلغ و کسر خودکار از موجودی یخچال.</p>
+      </div>
+      <div class="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] hover:-translate-y-2 hover:border-[#f472b6]/60 transition duration-300 p-6">
+        <span class="text-3xl">🧾</span>
+        <h3 class="mt-2 text-lg font-extrabold text-white">گزارش کامل + ویرایش و حذف</h3>
+        <p class="mt-2 text-slate-400 text-sm leading-7">ویرایش و حذف تراکنش‌های ثبت‌شده، بازگردانی موجودی یخچال، CSV و چاپ گزارش.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stats" class="max-w-5xl mx-auto px-5 pt-16 text-center">
+    <h2 class="text-2xl sm:text-3xl font-black">
+      پنل در یک <span class="bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent">نگاه</span>
+    </h2>
+    <div class="mt-7 grid grid-cols-2 md:grid-cols-4 gap-3.5">
+      <div class="border border-white/10 bg-white/[0.04] rounded-2xl py-5 px-3">
+        <div class="text-3xl font-black bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent" dir="ltr">8</div>
+        <div class="mt-1.5 text-slate-400 text-xs sm:text-sm">کنسول PS5</div>
+      </div>
+      <div class="border border-white/10 bg-white/[0.04] rounded-2xl py-5 px-3">
+        <div class="text-3xl font-black bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent">۲</div>
+        <div class="mt-1.5 text-slate-400 text-xs sm:text-sm">بخش مدیریت</div>
+      </div>
+      <div class="border border-white/10 bg-white/[0.04] rounded-2xl py-5 px-3">
+        <div class="text-3xl font-black bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent">۲۴/۷</div>
+        <div class="mt-1.5 text-slate-400 text-xs sm:text-sm">گزارش لحظه‌ای</div>
+      </div>
+      <div class="border border-white/10 bg-white/[0.04] rounded-2xl py-5 px-3">
+        <div class="text-3xl font-black bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent">∞</div>
+        <div class="mt-1.5 text-slate-400 text-xs sm:text-sm">محصول قابل تعریف</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="accounts" class="max-w-5xl mx-auto px-5 pt-16">
+    <div class="text-center">
+      <h2 class="text-2xl sm:text-3xl font-black">
+        حساب‌های <span class="bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent">ورود</span>
+      </h2>
+    </div>
+    <div class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-4 text-right">
+      <div class="rounded-2xl p-6 border border-[#a78bfa]/40 bg-black/35 backdrop-blur-md">
+        <b class="block text-base text-[#c4b5fd] mb-2">👑 حساب مدیر (دسترسی کامل)</b>
+        <div class="text-sm text-slate-200">
+          نام کاربری: <code dir="ltr" class="font-mono bg-white/10 px-2 py-0.5 rounded-md text-white">admin</code>
+          — رمز عبور: <code dir="ltr" class="font-mono bg-white/10 px-2 py-0.5 rounded-md text-white">Admin1254</code>
+        </div>
+      </div>
+      <div class="rounded-2xl p-6 border border-[#22d3ee]/40 bg-black/35 backdrop-blur-md">
+        <b class="block text-base text-[#67e8f9] mb-2">🎧 حساب اپراتور (PS5 و یخچال)</b>
+        <div class="text-sm text-slate-200">
+          نام کاربری: <code dir="ltr" class="font-mono bg-white/10 px-2 py-0.5 rounded-md text-white">operator</code>
+          — رمز عبور: <code dir="ltr" class="font-mono bg-white/10 px-2 py-0.5 rounded-md text-white">operator123</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mt-16 py-8 px-5 text-center text-slate-500 text-xs sm:text-sm border-t border-white/10">
+    <span class="font-black tracking-[0.2em] bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent" dir="ltr">GALAXY</span>
+    · ساخته‌شده برای تجربه‌ای کهکشانی ✨
+  </footer>
+</div>
+
+<!-- ==================== مودال ورود ==================== -->
+<div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#04070e]/80 backdrop-blur-md">
+  <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/15 relative" style="animation: popIn .35s ease both;">
+    <button onclick="closeLoginModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition cursor-pointer">✕</button>
+    <div class="text-center mb-6">
+      <div class="font-black text-2xl tracking-[0.2em] bg-gradient-to-r from-[#a78bfa] via-[#22d3ee] to-[#f472b6] bg-clip-text text-transparent" dir="ltr">GALAXY</div>
+      <h2 class="mt-2 text-lg font-extrabold text-white">ورود به پنل مدیریت گیم‌نت</h2>
+    </div>
+    <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1.5">نام کاربری</label>
+        <input id="login-username" type="text" required dir="ltr" placeholder="admin یا operator" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-none focus:border-[#a78bfa]" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1.5">رمز عبور</label>
+        <input id="login-password" type="password" required dir="ltr" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-none focus:border-[#a78bfa]" />
+      </div>
+      <div id="login-error" class="hidden text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></div>
+      <button type="submit" class="w-full py-3.5 rounded-xl font-extrabold text-sm text-white bg-gradient-to-r from-[#7c3aed] via-[#4f46e5] to-[#0891b2] hover:brightness-110 transition cursor-pointer">🚀 ورود به پنل</button>
+    </form>
+    <div class="mt-5 pt-5 border-t border-white/10 grid grid-cols-2 gap-2.5">
+      <button type="button" onclick="quickFillLogin('admin')" class="py-2.5 px-3 rounded-xl border border-[#a78bfa]/40 bg-[#7c3aed]/15 hover:bg-[#7c3aed]/30 text-xs font-bold text-[#ddd6fe] cursor-pointer">👑 پر کردن مدیر</button>
+      <button type="button" onclick="quickFillLogin('operator')" class="py-2.5 px-3 rounded-xl border border-[#22d3ee]/40 bg-[#0891b2]/15 hover:bg-[#0891b2]/30 text-xs font-bold text-[#cffafe] cursor-pointer">🎧 پر کردن اپراتور</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== نمای ۲: پنل مدیریت ==================== -->
+<div id="panel-view" class="hidden min-h-screen flex flex-col lg:flex-row">
+  <div id="mobile-header" class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[#070b14]/90 backdrop-blur-xl border-b border-white/10">
+    <div class="flex items-center gap-2.5">
+      <button onclick="toggleMobileSidebar()" class="p-2 rounded-xl bg-white/5 border border-white/10 text-white">☰</button>
+      <span class="font-black text-base tracking-[0.18em] bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent" dir="ltr">GALAXY</span>
+    </div>
+    <button onclick="goToLanding()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300">صفحه معرفی</button>
+  </div>
+
+  <aside id="sidebar" class="fixed lg:sticky top-0 right-0 z-40 h-screen w-72 bg-[#090f1e]/95 backdrop-blur-xl border-l border-white/10 flex flex-col justify-between p-5 transform translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <div class="font-black text-xl tracking-[0.2em] bg-gradient-to-r from-[#a78bfa] to-[#22d3ee] bg-clip-text text-transparent" dir="ltr">GALAXY</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">پنل مدیریت گیم‌نت</div>
+        </div>
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg bg-white/5 text-slate-300">✕</button>
+      </div>
+      <nav id="sidebar-nav" class="space-y-1.5"></nav>
+    </div>
+
+    <div class="pt-4 border-t border-white/10 space-y-2.5">
+      <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+        <div class="flex items-center justify-between">
+          <span id="sidebar-user-name" class="text-sm font-extrabold text-white"></span>
+          <span id="sidebar-user-role" class="text-[11px] font-bold px-2 py-0.5 rounded-full"></span>
+        </div>
+        <div class="mt-3 flex flex-col gap-1.5">
+          <button onclick="openChangePasswordModal()" class="w-full py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 text-xs font-bold transition cursor-pointer">🔑 تغییر رمز عبور</button>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="goToLanding()" class="py-2 px-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold transition cursor-pointer">🏠 معرفی</button>
+            <button onclick="handleLogout()" class="py-2 px-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold transition cursor-pointer">🚪 خروج</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 z-30 bg-black/60 hidden lg:hidden"></div>
+
+  <main id="panel-main" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+    <div id="panel-content"></div>
+  </main>
+</div>
+
+<!-- ==================== مودال ویرایش تراکنش ==================== -->
+<div id="edit-tx-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+  <div class="glass-card w-full max-w-md rounded-3xl p-6 border border-white/15">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-base font-extrabold text-white">✏️ ویرایش تراکنش</h3>
+      <button onclick="closeModal('edit-tx-modal')" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+    </div>
+    <form onsubmit="handleEditTxSubmit(event)" class="space-y-3.5">
+      <input type="hidden" id="edit-tx-id" />
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">بخش</label>
+        <select id="edit-tx-type" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1224] border border-white/15 text-white text-sm">
+          <option value="ps5">🎮 PS5</option>
+          <option value="fridge">🧊 یخچال</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">شرح</label>
+        <input id="edit-tx-title" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">تاریخ</label>
+          <input id="edit-tx-date" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">ساعت</label>
+          <input id="edit-tx-time" type="time" required class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">مبلغ (تومان)</label>
+        <input id="edit-tx-amount" type="number" min="0" step="1000" required class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#22d3ee] text-white text-xs font-extrabold cursor-pointer">💾 ذخیره تغییرات</button>
+        <button type="button" onclick="closeModal('edit-tx-modal')" class="px-4 py-2.5 rounded-xl bg-white/10 text-slate-300 text-xs font-bold cursor-pointer">انصراف</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== مودال تغییر رمز عبور ==================== -->
+<div id="password-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+  <div class="glass-card w-full max-w-sm rounded-3xl p-6 border border-white/15">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-base font-extrabold text-white">🔑 تغییر رمز عبور</h3>
+      <button onclick="closeModal('password-modal')" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+    </div>
+    <form onsubmit="handleSelfPasswordChange(event)" class="space-y-3.5">
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">رمز عبور فعلی</label>
+        <input id="cp-current" type="password" required dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">رمز عبور جدید</label>
+        <input id="cp-new" type="password" required minlength="4" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] text-white text-xs font-extrabold cursor-pointer">ذخیره رمز جدید</button>
+        <button type="button" onclick="closeModal('password-modal')" class="px-4 py-2.5 rounded-xl bg-white/10 text-slate-300 text-xs font-bold cursor-pointer">انصراف</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== مودال ثبت دستی دقیقه PS5 ==================== -->
+<div id="manual-ps5-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+  <div class="glass-card w-full max-w-sm rounded-3xl p-6 border border-white/15">
+    <div class="flex items-center justify-between mb-4">
+      <h3 id="manual-ps5-title" class="text-base font-extrabold text-white">🎮 ثبت دستی دقیقه</h3>
+      <button onclick="closeModal('manual-ps5-modal')" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+    </div>
+    <form onsubmit="handleManualPs5Submit(event)" class="space-y-4">
+      <input type="hidden" id="manual-ps5-id" />
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1.5">مدت زمان بازی (دقیقه)</label>
+        <input id="manual-ps5-minutes" type="number" min="1" max="1440" value="60" oninput="updateManualPs5Preview()" required class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      </div>
+      <div class="p-3.5 rounded-2xl bg-[#7c3aed]/15 border border-[#a78bfa]/30 flex items-center justify-between text-sm">
+        <span class="text-slate-300">مبلغ محاسبه‌شده:</span>
+        <span id="manual-ps5-cost" class="font-black text-[#22d3ee]">۱۲۰,۰۰۰ تومان</span>
+      </div>
+      <div class="flex gap-2">
+        <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#0891b2] text-white text-xs font-extrabold cursor-pointer">ثبت در گزارش فروش</button>
+        <button type="button" onclick="closeModal('manual-ps5-modal')" class="px-4 py-3 rounded-xl bg-white/10 text-slate-300 text-xs font-bold cursor-pointer">انصراف</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== مودال تسویه و پایان بازی PS5 ==================== -->
+<div id="checkout-ps5-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+  <div class="glass-card w-full max-w-sm rounded-3xl p-6 border border-white/15">
+    <div class="flex items-center justify-between mb-4">
+      <h3 id="checkout-ps5-title" class="text-base font-extrabold text-white">🧾 پایان و تسویه بازی</h3>
+      <button onclick="closeModal('checkout-ps5-modal')" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+    </div>
+    <input type="hidden" id="checkout-ps5-id" />
+    <div class="space-y-2.5 text-sm bg-black/30 p-4 rounded-2xl border border-white/10">
+      <div class="flex justify-between"><span class="text-slate-400">مدت زمان بازی:</span><b id="checkout-ps5-duration" class="text-white"></b></div>
+      <div class="flex justify-between"><span class="text-slate-400">نرخ ساعتی:</span><b id="checkout-ps5-rate" class="text-slate-200"></b></div>
+      <div class="pt-2 border-t border-white/10 flex justify-between text-base">
+        <span class="text-slate-300 font-bold">مبلغ قابل پرداخت:</span>
+        <b id="checkout-ps5-cost" class="text-emerald-400 font-black"></b>
+      </div>
+    </div>
+    <div class="flex gap-2 mt-5">
+      <button onclick="confirmCheckoutPs5()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-extrabold cursor-pointer">✅ تایید و ثبت درآمد</button>
+      <button type="button" onclick="closeModal('checkout-ps5-modal')" class="px-4 py-3 rounded-xl bg-white/10 text-slate-300 text-xs font-bold cursor-pointer">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'galaxy_gaming_cafe_state_v1';
+
+(function initStars() {
+  const layer = document.getElementById('stars');
+  for (let i = 0; i < 95; i++) {
+    const s = document.createElement('span');
+    s.className = 'star';
+    const size = Math.random() * 2.4 + 1;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.animationDuration = (2 + Math.random() * 3.5) + 's';
+    layer.appendChild(s);
+  }
+})();
+
+function getDateStr(daysAgo = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function getPersianShortDate(dateStr) {
+  try {
+    const d = new Date(dateStr + 'T12:00:00');
+    return new Intl.DateTimeFormat('fa-IR', { month: 'short', day: 'numeric' }).format(d);
+  } catch {
+    return dateStr;
+  }
+}
+
+function formatToman(num) {
+  return Math.round(num).toLocaleString('fa-IR') + ' تومان';
+}
+
+function formatTimeHMS(totalSeconds) {
+  const h = Math.floor(totalSeconds / 3600);
+  const m = Math.floor((totalSeconds % 3600) / 60);
+  const s = totalSeconds % 60;
+  return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+}
+
+function createInitialState() {
+  const now = Date.now();
+  const consoles = Array.from({ length: 8 }, (_, idx) => ({
+    id: idx + 1,
+    name: `کنسول ${idx + 1}`,
+    active: false,
+    startedAt: null,
+  }));
+  consoles[0].active = true;
+  consoles[0].startedAt = now - (47 * 60 + 18) * 1000;
+  consoles[3].active = true;
+  consoles[3].startedAt = now - (23 * 60 + 42) * 1000;
+
+  const products = [
+    { id: 'p1', name: 'نوشابه کوکا', emoji: '🥤', price: 35000, stock: 24 },
+    { id: 'p2', name: 'انرژی‌زا هایپ', emoji: '⚡', price: 75000, stock: 16 },
+    { id: 'p3', name: 'آب معدنی', emoji: '💧', price: 15000, stock: 36 },
+    { id: 'p4', name: 'چیپس سرکه‌ای', emoji: '🥔', price: 40000, stock: 18 },
+    { id: 'p5', name: 'شکلات اسنیکرز', emoji: '🍫', price: 55000, stock: 14 },
+    { id: 'p6', name: 'آبمیوه سن‌ایچ', emoji: '🧃', price: 45000, stock: 20 },
+    { id: 'p7', name: 'آیس کافی', emoji: '🧋', price: 85000, stock: 12 },
+    { id: 'p8', name: 'پفک', emoji: '🧀', price: 35000, stock: 22 },
+  ];
+
+  const transactions = [
+    { id: 't1', type: 'ps5', title: 'کنسول ۲ (۹۰ دقیقه)', amount: 180000, operator: 'operator', date: getDateStr(0), time: '14:20' },
+    { id: 't2', type: 'fridge', title: 'انرژی‌زا هایپ × ۲', amount: 150000, operator: 'operator', date: getDateStr(0), time: '14:35', productId: 'p2', qty: 2 },
+    { id: 't3', type: 'ps5', title: 'کنسول ۵ (۱۲۰ دقیقه)', amount: 240000, operator: 'admin', date: getDateStr(0), time: '15:10' },
+    { id: 't4', type: 'fridge', title: 'آیس کافی × ۱', amount: 85000, operator: 'operator', date: getDateStr(0), time: '15:45', productId: 'p7', qty: 1 },
+    { id: 't5', type: 'ps5', title: 'کنسول ۷ (۶۰ دقیقه)', amount: 120000, operator: 'operator', date: getDateStr(0), time: '16:15' },
+    { id: 't6', type: 'fridge', title: 'چیپس سرکه‌ای × ۲', amount: 80000, operator: 'admin', date: getDateStr(0), time: '16:40', productId: 'p4', qty: 2 },
+  ];
+
+  return {
+    hourlyRate: 120000,
+    users: {
+      admin: { username: 'admin', password: 'Admin1254', role: 'admin', label: 'مدیر گیم‌نت' },
+      operator: { username: 'operator', password: 'operator123', role: 'operator', label: 'اپراتور شیفت' },
+    },
+    consoles,
+    products,
+    transactions,
+  };
+}
+
+let state = loadState();
+let currentUser = null;
+let activeTab = 'dashboard';
+let pendingTab = 'dashboard';
+let fridgeQuantities = {};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  const initial = createInitialState();
+  saveState(initial);
+  return initial;
+}
+
+function saveState(nextState = state) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)); } catch (e) {}
+}
+
+function showToast(message, type = 'success') {
+  const container = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  const colors = {
+    success: 'bg-emerald-950/90 border-emerald-400/40 text-emerald-200',
+    error: 'bg-rose-950/90 border-rose-400/40 text-rose-200',
+    info: 'bg-indigo-950/90 border-indigo-400/40 text-indigo-200',
+  };
+  el.className = `pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+  el.innerHTML = `<span>${type === 'success' ? '✅' : type === 'error' ? '⚠️' : 'ℹ️'}</span><span>${message}</span>`;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(10px)';
+    setTimeout(() => el.remove(), 300);
+  }, 3200);
+}
+
+function openAuthOrPanel(targetTab) {
+  pendingTab = targetTab || 'dashboard';
+  if (currentUser) enterPanel(pendingTab);
+  else {
+    document.getElementById('login-error').classList.add('hidden');
+    document.getElementById('login-modal').classList.remove('hidden');
+    document.getElementById('login-modal').classList.add('flex');
+  }
+}
+function closeLoginModal() {
+  document.getElementById('login-modal').classList.add('hidden');
+  document.getElementById('login-modal').classList.remove('flex');
+}
+function quickFillLogin(roleKey) {
+  const u = state.users[roleKey];
+  if (!u) return;
+  document.getElementById('login-username').value = u.username;
+  document.getElementById('login-password').value = u.password;
+}
+function handleLogin(e) {
+  e.preventDefault();
+  const username = document.getElementById('login-username').value.trim();
+  const password = document.getElementById('login-password').value;
+  const user = state.users[username] || state.users[username.toLowerCase()];
+  const errEl = document.getElementById('login-error');
+  if (!user || user.password !== password) {
+    errEl.textContent = 'نام کاربری یا رمز عبور اشتباه است.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  errEl.classList.add('hidden');
+  currentUser = { username: user.username, role: user.role, label: user.label };
+  closeLoginModal();
+  const startTab = (currentUser.role === 'operator' && ['settings','products'].includes(pendingTab)) ? 'ps5' : pendingTab;
+  enterPanel(startTab);
+  showToast(`خوش آمدید، ${currentUser.label}!`);
+}
+function handleLogout() { currentUser = null; goToLanding(); }
+function goToLanding() {
+  document.getElementById('panel-view').classList.add('hidden');
+  document.getElementById('landing-view').classList.remove('hidden');
+}
+function enterPanel(tab) {
+  activeTab = tab;
+  document.getElementById('landing-view').classList.add('hidden');
+  document.getElementById('panel-view').classList.remove('hidden');
+  renderSidebar();
+  renderActiveTab();
+}
+function toggleMobileSidebar() {
+  const sb = document.getElementById('sidebar');
+  const bd = document.getElementById('sidebar-backdrop');
+  const isClosed = sb.classList.contains('translate-x-full');
+  sb.classList.toggle('translate-x-full', !isClosed);
+  bd.classList.toggle('hidden', !isClosed);
+}
+function renderSidebar() {
+  const isAdmin = currentUser.role === 'admin';
+  const items = [
+    { id: 'dashboard', icon: '📊', label: isAdmin ? 'گزارش کامل روزانه' : 'تراکنش‌های ثبت‌شده' },
+    { id: 'ps5', icon: '🎮', label: 'بخش PS5 (۸ کنسول)' },
+    { id: 'fridge', icon: '🧊', label: 'بخش یخچال' },
+    ...(isAdmin ? [{ id: 'products', icon: '📦', label: 'محصولات و موجودی' }] : []),
+    ...(isAdmin ? [{ id: 'settings', icon: '⚙️', label: 'تنظیمات و کاربران' }] : []),
+  ];
+  document.getElementById('sidebar-nav').innerHTML = items.map(item => `
+    <button onclick="switchTab('${item.id}')" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition cursor-pointer ${
+      activeTab === item.id ? 'bg-gradient-to-r from-[#7c3aed]/30 to-[#22d3ee]/20 border border-[#a78bfa]/50 text-white' : 'text-slate-400 hover:text-white hover:bg-white/5 border border-transparent'
+    }"><span>${item.icon}</span><span>${item.label}</span></button>
+  `).join('');
+  document.getElementById('sidebar-user-name').textContent = currentUser.label;
+  const roleBadge = document.getElementById('sidebar-user-role');
+  roleBadge.textContent = isAdmin ? '👑 مدیر' : '🎧 اپراتور';
+  roleBadge.className = isAdmin
+    ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#7c3aed]/25 text-[#c4b5fd] border border-[#a78bfa]/40'
+    : 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#22d3ee]/20 text-[#67e8f9] border border-[#22d3ee]/40';
+}
+function switchTab(tabId) {
+  activeTab = tabId;
+  renderSidebar();
+  renderActiveTab();
+  document.getElementById('sidebar').classList.add('translate-x-full');
+  document.getElementById('sidebar-backdrop').classList.add('hidden');
+}
+function renderActiveTab() {
+  const container = document.getElementById('panel-content');
+  if (activeTab === 'dashboard') renderDashboard(container);
+  else if (activeTab === 'ps5') renderPs5Section(container);
+  else if (activeTab === 'fridge') renderFridgeSection(container);
+  else if (activeTab === 'products') renderProductsSection(container);
+  else if (activeTab === 'settings') renderSettingsSection(container);
+}
+
+/* ==================== PS5 ==================== */
+function renderPs5Section(container) {
+  container.innerHTML = `
+    <div class="mb-6">
+      <h1 class="text-xl sm:text-2xl font-black text-white">🎮 بخش کنسول‌های PS5</h1>
+      <p class="text-xs sm:text-sm text-slate-400 mt-1">نرخ فعلی هر ساعت بازی: <b class="text-[#22d3ee]">${formatToman(state.hourlyRate)}</b></p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      ${state.consoles.map(c => {
+        const elapsedSec = c.active ? Math.max(0, Math.floor((Date.now() - c.startedAt) / 1000)) : 0;
+        const cost = c.active ? Math.ceil((elapsedSec / 3600) * state.hourlyRate / 1000) * 1000 : 0;
+        return `
+          <div class="glass-card rounded-3xl p-5 flex flex-col justify-between border ${c.active ? 'border-[#22d3ee]/50' : 'border-white/10'}">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="font-extrabold text-white text-base">${c.name}</div>
+                <span class="text-xs font-mono px-2 py-1 rounded-lg bg-white/5 text-slate-400" dir="ltr">PS5-${c.id}</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-black/35 border border-white/5 text-center mb-4">
+                <div id="ps5-timer-${c.id}" class="text-2xl font-black font-mono ${c.active ? 'text-[#22d3ee]' : 'text-slate-600'}" dir="ltr">${c.active ? formatTimeHMS(elapsedSec) : '00:00:00'}</div>
+                <div class="mt-2 pt-2 border-t border-white/5 flex items-center justify-between text-xs">
+                  <span class="text-slate-400">مبلغ فعلی:</span>
+                  <b id="ps5-cost-${c.id}" class="${c.active ? 'text-amber-300' : 'text-slate-500'}">${formatToman(cost)}</b>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-2">
+              ${c.active
+                ? `
+                  <button onclick="openCheckoutPs5(${c.id})" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white text-xs font-extrabold cursor-pointer">⏹ پایان و تسویه حساب</button>
+                  <button onclick="cancelPs5Session(${c.id})" class="w-full py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-300 text-xs font-bold cursor-pointer">🗑 لغو سشن فعال (بدون ثبت درآمد)</button>
+                `
+                : `<button onclick="startPs5(${c.id})" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] text-white text-xs font-extrabold cursor-pointer">▶ شروع بازی</button>`
+              }
+              <button onclick="openManualPs5(${c.id})" class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-bold cursor-pointer">⏱ ثبت دستی دقیقه</button>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+setInterval(() => {
+  if (!currentUser || activeTab !== 'ps5') return;
+  state.consoles.forEach(c => {
+    if (!c.active) return;
+    const timerEl = document.getElementById(`ps5-timer-${c.id}`);
+    const costEl = document.getElementById(`ps5-cost-${c.id}`);
+    if (!timerEl || !costEl) return;
+    const elapsedSec = Math.max(0, Math.floor((Date.now() - c.startedAt) / 1000));
+    const cost = Math.ceil((elapsedSec / 3600) * state.hourlyRate / 1000) * 1000;
+    timerEl.textContent = formatTimeHMS(elapsedSec);
+    costEl.textContent = formatToman(cost);
+  });
+}, 1000);
+
+function startPs5(id) {
+  const c = state.consoles.find(x => x.id === id);
+  if (!c) return;
+  c.active = true; c.startedAt = Date.now();
+  saveState(); renderActiveTab(); showToast(`${c.name} روشن شد.`);
+}
+function cancelPs5Session(id) {
+  const c = state.consoles.find(x => x.id === id);
+  if (!c || !c.active) return;
+  if (!confirm(`آیا از لغو و حذف سشن فعال «${c.name}» بدون ثبت درآمد مطمئن هستید؟`)) return;
+  c.active = false;
+  c.startedAt = null;
+  saveState();
+  renderActiveTab();
+  showToast(`سشن فعال ${c.name} لغو شد و درآمدی ثبت نگردید.`, 'info');
+}
+function openCheckoutPs5(id) {
+  const c = state.consoles.find(x => x.id === id);
+  if (!c || !c.active) return;
+  const elapsedSec = Math.max(60, Math.floor((Date.now() - c.startedAt) / 1000));
+  const mins = Math.max(1, Math.round(elapsedSec / 60));
+  const cost = Math.max(1000, Math.ceil((elapsedSec / 3600) * state.hourlyRate / 1000) * 1000);
+  document.getElementById('checkout-ps5-id').value = id;
+  document.getElementById('checkout-ps5-title').textContent = `🧾 تسویه ${c.name}`;
+  document.getElementById('checkout-ps5-duration').textContent = `${mins.toLocaleString('fa-IR')} دقیقه`;
+  document.getElementById('checkout-ps5-rate').textContent = formatToman(state.hourlyRate);
+  document.getElementById('checkout-ps5-cost').textContent = formatToman(cost);
+  openModal('checkout-ps5-modal');
+}
+function confirmCheckoutPs5() {
+  const id = Number(document.getElementById('checkout-ps5-id').value);
+  const c = state.consoles.find(x => x.id === id);
+  if (!c || !c.active) return;
+  const elapsedSec = Math.max(60, Math.floor((Date.now() - c.startedAt) / 1000));
+  const mins = Math.max(1, Math.round(elapsedSec / 60));
+  const cost = Math.max(1000, Math.ceil((elapsedSec / 3600) * state.hourlyRate / 1000) * 1000);
+  logTransaction('ps5', `${c.name} (${mins.toLocaleString('fa-IR')} دقیقه)`, cost);
+  c.active = false; c.startedAt = null;
+  saveState(); closeModal('checkout-ps5-modal'); renderActiveTab();
+  showToast(`تسویه ${c.name} ثبت شد.`);
+}
+function openManualPs5(id) {
+  const c = state.consoles.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('manual-ps5-id').value = id;
+  document.getElementById('manual-ps5-title').textContent = `⏱ ثبت دستی دقیقه — ${c.name}`;
+  document.getElementById('manual-ps5-minutes').value = 60;
+  updateManualPs5Preview();
+  openModal('manual-ps5-modal');
+}
+function updateManualPs5Preview() {
+  const mins = Number(document.getElementById('manual-ps5-minutes').value) || 0;
+  document.getElementById('manual-ps5-cost').textContent = formatToman(Math.ceil((mins / 60) * state.hourlyRate / 1000) * 1000);
+}
+function handleManualPs5Submit(e) {
+  e.preventDefault();
+  const id = Number(document.getElementById('manual-ps5-id').value);
+  const mins = Number(document.getElementById('manual-ps5-minutes').value);
+  const c = state.consoles.find(x => x.id === id);
+  if (!c || mins <= 0) return;
+  const cost = Math.max(1000, Math.ceil((mins / 60) * state.hourlyRate / 1000) * 1000);
+  logTransaction('ps5', `${c.name} (دستی: ${mins.toLocaleString('fa-IR')} دقیقه)`, cost);
+  saveState(); closeModal('manual-ps5-modal'); showToast('ثبت شد.');
+}
+
+/* ==================== یخچال ==================== */
+function renderFridgeSection(container) {
+  container.innerHTML = `
+    <div class="mb-6">
+      <h1 class="text-xl sm:text-2xl font-black text-white">🧊 بخش یخچال و فروش سریع</h1>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      ${state.products.map(p => {
+        const qty = fridgeQuantities[p.id] || 1;
+        const outOfStock = p.stock <= 0;
+        return `
+          <div class="glass-card rounded-3xl p-5 flex flex-col justify-between border ${outOfStock ? 'border-rose-500/30 opacity-70' : 'border-white/10'}">
+            <div>
+              <div class="flex items-start justify-between mb-3">
+                <span class="text-4xl">${p.emoji || '🥤'}</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300">موجودی: ${p.stock.toLocaleString('fa-IR')}</span>
+              </div>
+              <h3 class="text-base font-extrabold text-white">${p.name}</h3>
+              <div class="mt-1 text-sm font-black text-[#22d3ee]">${formatToman(p.price)}</div>
+            </div>
+            <div class="mt-5 space-y-2.5">
+              <div class="flex items-center justify-between bg-black/35 rounded-xl p-1.5 border border-white/10">
+                <button onclick="changeFridgeQty('${p.id}', -1)" ${outOfStock ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-white/10 text-white font-bold cursor-pointer">−</button>
+                <span class="font-extrabold text-sm text-white">${qty.toLocaleString('fa-IR')}</span>
+                <button onclick="changeFridgeQty('${p.id}', 1)" ${outOfStock ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-white/10 text-white font-bold cursor-pointer">+</button>
+              </div>
+              <button onclick="sellProduct('${p.id}')" ${outOfStock ? 'disabled' : ''} class="w-full py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-[#0891b2] to-[#7c3aed] cursor-pointer">
+                ${outOfStock ? 'ناموجود' : `🛒 ثبت فروش (${formatToman(p.price * qty)})`}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+function changeFridgeQty(productId, delta) {
+  const p = state.products.find(x => x.id === productId);
+  if (!p) return;
+  const current = fridgeQuantities[productId] || 1;
+  fridgeQuantities[productId] = Math.max(1, Math.min(p.stock || 1, current + delta));
+  renderActiveTab();
+}
+function sellProduct(productId) {
+  const p = state.products.find(x => x.id === productId);
+  if (!p) return;
+  const qty = fridgeQuantities[productId] || 1;
+  if (p.stock < qty) { showToast('موجودی کافی نیست!', 'error'); return; }
+  p.stock -= qty;
+  const total = p.price * qty;
+  logTransaction('fridge', `${p.name} × ${qty.toLocaleString('fa-IR')}`, total, { productId: p.id, qty });
+  fridgeQuantities[productId] = 1;
+  saveState(); renderActiveTab(); showToast(`فروش ${p.name} ثبت شد.`);
+}
+
+/* ==================== گزارش کامل + ویرایش و حذف تراکنش (مدیر و اپراتور) ==================== */
+function renderDashboard(container) {
+  const isAdmin = currentUser.role === 'admin';
+  const today = getDateStr(0);
+  const todayTx = state.transactions.filter(t => t.date === today);
+  const ps5Today = todayTx.filter(t => t.type === 'ps5').reduce((s, t) => s + t.amount, 0);
+  const fridgeToday = todayTx.filter(t => t.type === 'fridge').reduce((s, t) => s + t.amount, 0);
+  const totalToday = ps5Today + fridgeToday;
+
+  const last7Days = Array.from({ length: 7 }, (_, i) => {
+    const dStr = getDateStr(6 - i);
+    const dayTx = state.transactions.filter(t => t.date === dStr);
+    const ps5 = dayTx.filter(t => t.type === 'ps5').reduce((s, t) => s + t.amount, 0);
+    const fridge = dayTx.filter(t => t.type === 'fridge').reduce((s, t) => s + t.amount, 0);
+    return { date: dStr, label: getPersianShortDate(dStr), ps5, fridge, total: ps5 + fridge };
+  });
+  const maxDayRev = Math.max(100000, ...last7Days.map(d => d.total));
+
+  container.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-black text-white print-text-dark">${isAdmin ? '📊 گزارش کامل روزانه GALAXY' : '🧾 تراکنش‌های ثبت‌شده'}</h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">امکان ویرایش یا حذف تراکنش‌های اشتباه در جدول زیر فعال است</p>
+      </div>
+      ${isAdmin ? `
+      <div class="flex items-center gap-2 no-print">
+        <button onclick="exportCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold cursor-pointer">📥 خروجی CSV</button>
+        <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-[#7c3aed]/25 border border-[#a78bfa]/40 text-[#ddd6fe] text-xs font-extrabold cursor-pointer">🖨 چاپ گزارش</button>
+      </div>
+      ` : ''}
+    </div>
+
+    ${isAdmin ? `
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+      <div class="glass-card print-card rounded-3xl p-5 border border-[#a78bfa]/30">
+        <div class="text-xs text-slate-400 font-bold">🎮 درآمد PS5 امروز</div>
+        <div class="mt-2 text-xl font-black text-[#c4b5fd] print-text-dark">${formatToman(ps5Today)}</div>
+      </div>
+      <div class="glass-card print-card rounded-3xl p-5 border border-[#22d3ee]/30">
+        <div class="text-xs text-slate-400 font-bold">🧊 درآمد یخچال امروز</div>
+        <div class="mt-2 text-xl font-black text-[#67e8f9] print-text-dark">${formatToman(fridgeToday)}</div>
+      </div>
+      <div class="glass-card print-card rounded-3xl p-5 border border-emerald-400/35">
+        <div class="text-xs text-slate-400 font-bold">💰 مجموع درآمد امروز</div>
+        <div class="mt-2 text-xl font-black text-emerald-400 print-text-dark">${formatToman(totalToday)}</div>
+      </div>
+      <div class="glass-card print-card rounded-3xl p-5 border border-amber-400/30">
+        <div class="text-xs text-slate-400 font-bold">🧾 تعداد تراکنش‌های امروز</div>
+        <div class="mt-2 text-xl font-black text-amber-300 print-text-dark">${todayTx.length.toLocaleString('fa-IR')} تراکنش</div>
+      </div>
+    </div>
+
+    <div class="glass-card print-card rounded-3xl p-5 sm:p-6 mb-6">
+      <h2 class="text-base font-extrabold text-white print-text-dark mb-5">📈 نمودار درآمد ۷ روز اخیر</h2>
+      <div class="h-44 flex items-end justify-between gap-2 sm:gap-4 pt-4">
+        ${last7Days.map(d => {
+          const ps5Pct = Math.round((d.ps5 / maxDayRev) * 100);
+          const fridgePct = Math.round((d.fridge / maxDayRev) * 100);
+          return `
+            <div class="flex-1 flex flex-col items-center h-full justify-end">
+              <div class="w-full max-w-[42px] h-full flex flex-col justify-end gap-0.5">
+                <div style="height: ${Math.max(fridgePct, d.fridge > 0 ? 4 : 0)}%" class="w-full rounded-t-md bg-gradient-to-t from-[#0891b2] to-[#22d3ee]"></div>
+                <div style="height: ${Math.max(ps5Pct, d.ps5 > 0 ? 4 : 0)}%" class="w-full rounded-b-md bg-gradient-to-t from-[#6d28d9] to-[#a78bfa]"></div>
+              </div>
+              <div class="mt-2 text-[10px] sm:text-xs text-slate-400 font-bold">${d.label}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+    ` : ''}
+
+    <div class="glass-card print-card rounded-3xl p-5 sm:p-6">
+      <h2 class="text-base font-extrabold text-white print-text-dark mb-4">🧾 تراکنش‌ها و سشن‌ها</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-right text-xs sm:text-sm">
+          <thead>
+            <tr class="text-slate-400 border-b border-white/10">
+              <th class="pb-3 font-bold">بخش</th>
+              <th class="pb-3 font-bold">شرح</th>
+              <th class="pb-3 font-bold">کاربر</th>
+              <th class="pb-3 font-bold">تاریخ و ساعت</th>
+              <th class="pb-3 font-bold">مبلغ</th>
+              <th class="pb-3 font-bold no-print">عملیات</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            ${state.transactions.length === 0 ? `
+              <tr><td colspan="6" class="py-6 text-center text-slate-500">تراکنشی ثبت نشده است.</td></tr>
+            ` : state.transactions.map(t => `
+              <tr class="hover:bg-white/[0.03]">
+                <td class="py-3">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                    t.type === 'ps5' ? 'bg-[#7c3aed]/20 text-[#c4b5fd]' : 'bg-[#22d3ee]/15 text-[#67e8f9]'
+                  }">${t.type === 'ps5' ? '🎮 PS5' : '🧊 یخچال'}</span>
+                </td>
+                <td class="py-3 font-bold text-white print-text-dark">${t.title}</td>
+                <td class="py-3 text-slate-300 text-xs">${(state.users[t.operator] && state.users[t.operator].label) || t.operator} <span class="font-mono text-slate-500">(${t.operator})</span></td>
+                <td class="py-3 text-slate-400 text-xs">${getPersianShortDate(t.date)} · ${t.time}</td>
+                <td class="py-3 font-black text-emerald-400 print-text-dark">${formatToman(t.amount)}</td>
+                <td class="py-3 no-print">
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="openEditTx('${t.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 text-xs font-bold cursor-pointer">✏️ ویرایش</button>
+                    <button onclick="deleteTransaction('${t.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-300 text-xs font-bold cursor-pointer">🗑 حذف</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openEditTx(txId) {
+  const tx = state.transactions.find(x => x.id === txId);
+  if (!tx) return;
+  document.getElementById('edit-tx-id').value = tx.id;
+  document.getElementById('edit-tx-type').value = tx.type;
+  document.getElementById('edit-tx-title').value = tx.title;
+  document.getElementById('edit-tx-date').value = tx.date;
+  document.getElementById('edit-tx-time').value = tx.time;
+  document.getElementById('edit-tx-amount').value = tx.amount;
+  openModal('edit-tx-modal');
+}
+
+function handleEditTxSubmit(e) {
+  e.preventDefault();
+  const id = document.getElementById('edit-tx-id').value;
+  const tx = state.transactions.find(x => x.id === id);
+  if (!tx) return;
+  tx.type = document.getElementById('edit-tx-type').value;
+  tx.title = document.getElementById('edit-tx-title').value.trim();
+  tx.date = document.getElementById('edit-tx-date').value;
+  tx.time = document.getElementById('edit-tx-time').value;
+  tx.amount = Math.max(0, Number(document.getElementById('edit-tx-amount').value) || 0);
+  saveState();
+  closeModal('edit-tx-modal');
+  renderActiveTab();
+  showToast('تراکنش با موفقیت ویرایش شد.');
+}
+
+function deleteTransaction(txId) {
+  const idx = state.transactions.findIndex(x => x.id === txId);
+  if (idx === -1) return;
+  const tx = state.transactions[idx];
+
+  if (!confirm(`آیا از حذف تراکنش «${tx.title}» مطمئن هستید؟`)) return;
+
+  if (tx.type === 'fridge' && tx.productId && tx.qty) {
+    const prod = state.products.find(p => p.id === tx.productId);
+    if (prod && confirm(`آیا ${tx.qty} عدد به موجودی «${prod.name}» بازگردانده شود؟`)) {
+      prod.stock += Number(tx.qty) || 0;
+    }
+  }
+
+  state.transactions.splice(idx, 1);
+  saveState();
+  renderActiveTab();
+  showToast('تراکنش حذف شد.', 'info');
+}
+
+function logTransaction(type, title, amount, meta = {}) {
+  const now = new Date();
+  const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  state.transactions.unshift({
+    id: 'tx_' + Date.now(),
+    type,
+    title,
+    amount,
+    operator: currentUser ? currentUser.username : 'admin',
+    date: getDateStr(0),
+    time,
+    ...meta,
+  });
+}
+
+function exportCSV() {
+  const headers = ['شناسه', 'بخش', 'شرح', 'کاربر', 'تاریخ', 'ساعت', 'مبلغ (تومان)'];
+  const rows = state.transactions.map(t => [t.id, t.type, `"${t.title}"`, t.operator, t.date, t.time, t.amount]);
+  const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `galaxy-report-${getDateStr(0)}.csv`; a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ==================== محصولات و تنظیمات ==================== */
+function renderProductsSection(container) {
+  container.innerHTML = `
+    <h1 class="text-xl sm:text-2xl font-black text-white mb-6">📦 مدیریت محصولات و موجودی یخچال</h1>
+    <form onsubmit="handleAddProduct(event)" class="glass-card rounded-3xl p-5 mb-6 grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
+      <input id="np-name" type="text" required placeholder="نام محصول" class="px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      <input id="np-emoji" type="text" value="🥤" class="px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm text-center" />
+      <input id="np-price" type="number" min="1000" step="1000" required placeholder="قیمت" class="px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      <input id="np-stock" type="number" min="0" required value="15" class="px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+      <button type="submit" class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#22d3ee] text-white text-xs font-extrabold cursor-pointer">➕ افزودن</button>
+    </form>
+    <div class="glass-card rounded-3xl p-5 space-y-2">
+      ${state.products.map(p => `
+        <div class="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-white/5">
+          <div class="font-bold text-white">${p.emoji} ${p.name} — <span class="text-[#22d3ee]">${formatToman(p.price)}</span> (موجودی: ${p.stock})</div>
+          <div class="flex gap-2">
+            <button onclick="restockProduct('${p.id}', 10)" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold cursor-pointer">+۱۰</button>
+            <button onclick="deleteProduct('${p.id}')" class="px-3 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-xs font-bold cursor-pointer">حذف</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+function handleAddProduct(e) {
+  e.preventDefault();
+  const name = document.getElementById('np-name').value.trim();
+  const emoji = document.getElementById('np-emoji').value.trim() || '🥤';
+  const price = Number(document.getElementById('np-price').value);
+  const stock = Number(document.getElementById('np-stock').value);
+  state.products.push({ id: 'p_' + Date.now(), name, emoji, price, stock });
+  saveState(); renderActiveTab();
+}
+function restockProduct(id, amount) {
+  const p = state.products.find(x => x.id === id);
+  if (!p) return;
+  p.stock += amount; saveState(); renderActiveTab();
+}
+function deleteProduct(id) {
+  state.products = state.products.filter(x => x.id !== id);
+  saveState(); renderActiveTab();
+}
+
+function renderSettingsSection(container) {
+  const operatorList = Object.values(state.users).filter(u => u.role === 'operator');
+  container.innerHTML = `
+    <h1 class="text-xl sm:text-2xl font-black text-white mb-6">⚙️ تنظیمات سیستم و مدیریت اپراتورها</h1>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="glass-card rounded-3xl p-6 space-y-4">
+        <h2 class="text-base font-extrabold text-white">🎮 نرخ PS5 و داده‌ها</h2>
+        <form onsubmit="handleUpdateRate(event)" class="space-y-3">
+          <label class="block text-xs font-bold text-slate-300">نرخ هر ساعت PS5 (تومان)</label>
+          <input id="setting-rate" type="number" min="10000" step="5000" value="${state.hourlyRate}" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] text-white text-xs font-extrabold cursor-pointer">💾 ذخیره نرخ</button>
+        </form>
+        <div class="pt-3 border-t border-white/10">
+          <button onclick="resetDemoData()" class="px-4 py-2 rounded-xl bg-rose-500/15 text-rose-300 text-xs font-bold cursor-pointer">🔄 بازنشانی داده‌های نمونه</button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 space-y-5">
+        <h2 class="text-base font-extrabold text-white">👥 ثبت اپراتور جدید (نام، نام کاربری و رمز)</h2>
+        <form onsubmit="handleCreateOperator(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">نام اپراتور (نمایش در پنل و گزارش)</label>
+            <input id="op-label" type="text" required placeholder="مثلاً: علی رضایی" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">نام کاربری (انگلیسی)</label>
+              <input id="op-username" type="text" required dir="ltr" placeholder="ali_op" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">رمز عبور</label>
+              <input id="op-password" type="text" required minlength="4" dir="ltr" placeholder="حداقل ۴ کاراکتر" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#0891b2] to-[#7c3aed] text-white text-xs font-extrabold cursor-pointer">➕ ثبت حساب اپراتور</button>
+        </form>
+
+        <div class="pt-4 border-t border-white/10 space-y-2.5">
+          <div class="text-xs font-bold text-slate-300">لیست اپراتورهای ثبت‌شده (${operatorList.length.toLocaleString('fa-IR')})</div>
+          ${operatorList.length === 0 ? `
+            <div class="text-xs text-slate-500 py-3">هنوز اپراتوری ثبت نشده است.</div>
+          ` : operatorList.map(op => `
+            <div class="p-3.5 rounded-2xl bg-black/30 border border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-extrabold text-white">${op.label}</div>
+                <div class="text-xs text-slate-400 font-mono" dir="ltr">${op.username} · رمز: ${op.password}</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="resetOperatorPasswordPrompt('${op.username}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 text-xs font-bold cursor-pointer">🔑 تغییر رمز</button>
+                <button onclick="deleteOperator('${op.username}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-300 text-xs font-bold cursor-pointer">🗑 حذف</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+function handleUpdateRate(e) {
+  e.preventDefault();
+  state.hourlyRate = Number(document.getElementById('setting-rate').value) || state.hourlyRate;
+  saveState(); showToast('نرخ جدید ذخیره شد.');
+}
+
+function handleCreateOperator(e) {
+  e.preventDefault();
+  const label = document.getElementById('op-label').value.trim();
+  const username = document.getElementById('op-username').value.trim().toLowerCase();
+  const password = document.getElementById('op-password').value;
+
+  if (!label || !username || password.length < 4) {
+    showToast('نام، نام کاربری و رمز (حداقل ۴ کاراکتر) را کامل وارد کنید.', 'error');
+    return;
+  }
+  if (!/^[a-zA-Z0-9._-]+$/.test(username)) {
+    showToast('نام کاربری فقط می‌تواند شامل حروف انگلیسی، عدد، نقطه، خط تیره یا آندرلاین باشد.', 'error');
+    return;
+  }
+  if (state.users[username]) {
+    showToast('این نام کاربری قبلاً ثبت شده است.', 'error');
+    return;
+  }
+
+  state.users[username] = {
+    username,
+    password,
+    role: 'operator',
+    label,
+  };
+  saveState();
+  renderActiveTab();
+  showToast(`اپراتور «${label}» با نام کاربری ${username} ثبت شد.`);
+}
+
+function resetOperatorPasswordPrompt(username) {
+  const op = state.users[username];
+  if (!op || op.role !== 'operator') return;
+  const nextPass = prompt(`رمز عبور جدید برای «${op.label}» (${username}) وارد کنید (حداقل ۴ کاراکتر):`, op.password);
+  if (nextPass === null) return;
+  const trimmed = nextPass.trim();
+  if (trimmed.length < 4) {
+    showToast('رمز عبور باید حداقل ۴ کاراکتر باشد.', 'error');
+    return;
+  }
+  op.password = trimmed;
+  saveState();
+  renderActiveTab();
+  showToast(`رمز عبور ${op.label} به‌روزرسانی شد.`);
+}
+
+function deleteOperator(username) {
+  const op = state.users[username];
+  if (!op || op.role !== 'operator') return;
+  if (!confirm(`آیا از حذف حساب اپراتور «${op.label}» (${username}) مطمئن هستید؟`)) return;
+  delete state.users[username];
+  saveState();
+  renderActiveTab();
+  showToast(`حساب اپراتور ${op.label} حذف شد.`, 'info');
+}
+function resetDemoData() {
+  localStorage.removeItem(STORAGE_KEY);
+  state = createInitialState();
+  saveState(); renderActiveTab(); showToast('داده‌ها بازنشانی شدند.', 'info');
+}
+
+function openModal(id) { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); }
+function closeModal(id) { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); }
+function openChangePasswordModal() { document.getElementById('cp-current').value = ''; document.getElementById('cp-new').value = ''; openModal('password-modal'); }
+function handleSelfPasswordChange(e) {
+  e.preventDefault();
+  const cur = document.getElementById('cp-current').value;
+  const next = document.getElementById('cp-new').value;
+  const userObj = state.users[currentUser.username];
+  if (userObj.password !== cur) { showToast('رمز فعلی اشتباه است!', 'error'); return; }
+  userObj.password = next; saveState(); closeModal('password-modal'); showToast('رمز تغییر یافت.');
+}
+</script>
+</body>
+</html>
